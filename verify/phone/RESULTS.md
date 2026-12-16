@@ -2,7 +2,7 @@
 
 Made with `verify/phone.sh` and `verify/glass.py` (see `verify/README.md`). The run's own files are in `verify/out/phone/NAME/` and are not kept in the repository.
 
-**Targets:** not set yet. They are set from this baseline once the other links are measured.
+**Targets:** none for 0.1.0. They are set from this baseline once the other links are measured.
 
 **To do:** a `cellular` run (Wi-Fi off on the phone) and a `3g` run (Settings › Developer › Network Link Conditioner, if the phone has it). Only Wi-Fi is measured so far.
 

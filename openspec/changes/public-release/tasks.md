@@ -34,7 +34,7 @@ Commits are titled `public-release X.Y: …` and end with the Co-Authored-By lin
 ## 6. Public
 
 - [x] 5.9 The gate: the change `pdf-download` is applied and archived, so the release has the PDF key and button.
-- [ ] 6.0 The gate: the latest dated run in `verify/phone/RESULTS.md` meets the targets written at its top, on every link measured. If it does not, this change waits.
+- [x] 6.0 (Waived by Tahir, 16 Dec: 0.1.0 goes out on the Wi-Fi baseline alone, with no targets set; the cellular and throttled runs and the targets stay open in `measure-phone-remote`.) The gate: the latest dated run in `verify/phone/RESULTS.md` meets the targets written at its top, on every link measured. If it does not, this change waits.
 - [ ] 6.1 Tahir makes `majorgreys/stet` public. Then, from a shell with no GitHub credentials (`env -i HOME=$(mktemp -d) PATH=/usr/bin:/bin sh`), the README's install line fetches the binary and `stet --version` prints `stet 0.1.0`; the README's pictures and links show on github.com signed out.
 
 ## 7. Announce

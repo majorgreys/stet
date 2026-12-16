@@ -14,9 +14,12 @@ stet plan.md --agent "$REX_BLOCK"     # review: quotes and notes go to that agen
 stet open plan.md                     # from an agent's pane: show it in a split beside it
 ```
 
-<p>
-  <img src="docs/img/phone-0.1.0.png" width="22%" alt="stet on an iPhone in Rex: a plan typeset as a page, its summary selected, with a bar of buttons for moving, quoting, notes, the outline and the PDF">
-  <img src="docs/img/mac-0.1.0.png" width="76%" alt="stet beside a coding agent in Rex on a Mac: the agent has reordered the rows of a table after a comment sent from stet, and stet marks the table as changed">
+<p align="center">
+  <img src="docs/img/phone-0.1.0.png" width="340" alt="stet on an iPhone in Rex: a plan typeset as a page, its summary selected, with a bar of buttons for moving, quoting, notes, the outline and the PDF">
+</p>
+
+<p align="center">
+  <img src="docs/img/mac-0.1.0.png" alt="stet beside a coding agent in Rex on a Mac: the agent has reordered the rows of a table after a comment sent from stet, and stet marks the table as changed">
 </p>
 
 **stet needs [Rex](https://www.superlogical.com/rex/docs/what-is-rex).** It shows its pages with a kind of terminal

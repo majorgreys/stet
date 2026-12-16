@@ -44,4 +44,4 @@ None. stet's behaviour does not change (`skip_specs: true`). The edit to `opensp
 - The repository's history, tags and releases: every commit hash changes, and local clones must be made again.
 - GitHub: visibility, topics.
 - Needs Tahir: the decisions of the rewrite, the pictures on the iPhone, the force-push, the visibility and the post.
-- Depends on `phone-body-size` being merged and 0.1.0 built, and on the phone meeting the targets that `measure-phone-remote` sets (Tahir, 14 Dec: reading on the phone away from the Mac is a priority of the first release). The version made public is the one that meets them, 0.1.0 or a later one.
+- Depends on `phone-body-size` being merged and 0.1.0 built, and (until Tahir waived it for 0.1.0 on 16 Dec) on the phone meeting the targets that `measure-phone-remote` sets (Tahir, 14 Dec: reading on the phone away from the Mac is a priority of the first release). The version made public is the one that meets them, 0.1.0 or a later one.
