@@ -39,4 +39,4 @@ Commits are titled `public-release X.Y: …` and end with the Co-Authored-By lin
 
 ## 7. Announce
 
-- [ ] 7.1 Tahir posts 4.1's draft in Rex's Discord. `docs/roadmap.md` records the public release and its date. Commit.
+- [x] 7.1 (Posted by Tahir in Rex's Discord on 16 December 2026, in his own words, with the phone's picture and the two install lines. The roadmap's "Where stet is" has the date.) Tahir posts 4.1's draft in Rex's Discord. `docs/roadmap.md` records the public release and its date. Commit.
