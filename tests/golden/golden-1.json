@@ -1,0 +1,607 @@
+{
+  "settings": {
+    "w": 800,
+    "h": 600,
+    "scale": 2,
+    "dark": false,
+    "compact": false,
+    "justify": false,
+    "size": 18,
+    "embolden": 0.3
+  },
+  "blocks": [
+    {
+      "kind": "title",
+      "text": "Release checklist for foobar"
+    },
+    {
+      "kind": "subtitle",
+      "text": "A fixture for the Rust port · every block kind once"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "Paragraph with "
+          },
+          {
+            "t": "bold",
+            "b": true
+          },
+          {
+            "t": ", "
+          },
+          {
+            "t": "italic",
+            "i": true
+          },
+          {
+            "t": ", "
+          },
+          {
+            "t": "inline code",
+            "code": true
+          },
+          {
+            "t": ", "
+          },
+          {
+            "t": "struck",
+            "s": true
+          },
+          {
+            "t": " text and a "
+          },
+          {
+            "t": "link",
+            "href": "https://example.com/docs"
+          },
+          {
+            "t": ". The first claim has a note,"
+          },
+          {
+            "t": "¹",
+            "note": true
+          },
+          {
+            "t": " and a soft line break sits just before this sentence."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "spans": [
+            {
+              "t": "¹",
+              "note": true
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "The shared note, with "
+            },
+            {
+              "t": "italics",
+              "i": true
+            },
+            {
+              "t": " and "
+            },
+            {
+              "t": "code",
+              "code": true
+            },
+            {
+              "t": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "A second paragraph cites the same note again"
+          },
+          {
+            "t": "¹",
+            "note": true
+          },
+          {
+            "t": " and then a different one."
+          },
+          {
+            "t": "²",
+            "note": true
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "spans": [
+            {
+              "t": "¹",
+              "note": true
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "The shared note, with "
+            },
+            {
+              "t": "italics",
+              "i": true
+            },
+            {
+              "t": " and "
+            },
+            {
+              "t": "code",
+              "code": true
+            },
+            {
+              "t": "."
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "spans": [
+            {
+              "t": "²",
+              "note": true
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "A note defined over two lines of source."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "depth": 2,
+      "text": "Ordered work"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "list",
+        "ordered": true,
+        "start": 3,
+        "items": [
+          {
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "The list starts at three."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "The second item has "
+                  },
+                  {
+                    "t": "code",
+                    "code": true
+                  },
+                  {
+                    "t": " and "
+                  },
+                  {
+                    "t": "weight",
+                    "b": true
+                  },
+                  {
+                    "t": "."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "The third item wraps onto a second source line."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "heading",
+      "depth": 3,
+      "text": "Tasks to do"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "list",
+        "ordered": false,
+        "start": 1,
+        "items": [
+          {
+            "task": true,
+            "done": true,
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "Benchmark the old path"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "task": true,
+            "done": false,
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "Write the new path with "
+                  },
+                  {
+                    "t": "care",
+                    "i": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "task": true,
+            "done": false,
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "Ship it"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "table",
+        "align": [
+          "left",
+          "right",
+          "center",
+          null
+        ],
+        "header": [
+          [
+            {
+              "t": "Name"
+            }
+          ],
+          [
+            {
+              "t": "Count"
+            }
+          ],
+          [
+            {
+              "t": "Ratio"
+            }
+          ],
+          [
+            {
+              "t": "Notes"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "alpha"
+              }
+            ],
+            [
+              {
+                "t": "12"
+              }
+            ],
+            [
+              {
+                "t": "0.50"
+              }
+            ],
+            [
+              {
+                "t": "plain"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "beta_gamma"
+              }
+            ],
+            [
+              {
+                "t": "1,024"
+              }
+            ],
+            [
+              {
+                "t": "0.25"
+              }
+            ],
+            [
+              {
+                "t": "has "
+              },
+              {
+                "t": "code",
+                "code": true
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "delta"
+              }
+            ],
+            [
+              {
+                "t": "3"
+              }
+            ],
+            [
+              {
+                "t": "1.00"
+              }
+            ],
+            [
+              {
+                "t": "bold",
+                "b": true
+              },
+              {
+                "t": " cell"
+              }
+            ]
+          ]
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "code",
+        "lang": "rust",
+        "code": "fn main() {\n    let total: u32 = (1..=10).sum();\n    println!(\"{total}\\t\\\"quoted\\\" \\\\ done\");\n}"
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "code",
+        "code": "plain code, no language\n  indented line"
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "quote",
+        "blocks": [
+          {
+            "kind": "para",
+            "spans": [
+              {
+                "t": "A callout with "
+              },
+              {
+                "t": "emphasis",
+                "b": true
+              },
+              {
+                "t": " in it."
+              }
+            ]
+          },
+          {
+            "kind": "para",
+            "spans": [
+              {
+                "t": "Its second paragraph, with a note."
+              },
+              {
+                "t": "²",
+                "note": true
+              }
+            ]
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 2,
+          "spans": [
+            {
+              "t": "²",
+              "note": true
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "A note defined over two lines of source."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "ix": 1,
+      "wide": false
+    },
+    {
+      "ix": 2,
+      "wide": false
+    },
+    {
+      "ix": 3,
+      "wide": false
+    },
+    {
+      "ix": 4,
+      "wide": false
+    },
+    {
+      "ix": 5,
+      "wide": false
+    },
+    {
+      "ix": 6,
+      "wide": false
+    },
+    {
+      "ix": 7,
+      "wide": false
+    },
+    {
+      "ix": 8,
+      "wide": false
+    },
+    {
+      "ix": 9,
+      "wide": true
+    },
+    {
+      "ix": 10,
+      "wide": true
+    },
+    {
+      "ix": 11,
+      "wide": true
+    },
+    {
+      "ix": 12,
+      "wide": false
+    },
+    {
+      "ix": 13,
+      "wide": false
+    },
+    {
+      "ix": 14,
+      "wide": false
+    },
+    {
+      "ix": 15,
+      "wide": false
+    }
+  ],
+  "preamble": "#import \"/stet-style/house.typ\" as house\n#import \"/stet-style/tufte.typ\" as s\n#let ctx = (house.stet-context)(dictionary(s), (page: 800, width: 684, wide: 760, size: 18, dark: false, compact: false, justify: false, embolden: 0.3, scale: 2))\n#show: s.setup.with(ctx, \"/theme.tmTheme\")",
+  "pages": [
+    {
+      "ix": 1,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"title\")), s.title(ctx, \"Release checklist for foobar\"))"
+    },
+    {
+      "ix": 2,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"subtitle\")), s.subtitle(ctx, \"A fixture for the Rust port · every block kind once\"))"
+    },
+    {
+      "ix": 3,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"abstract\")), s.abstract(ctx, s.paragraph(ctx, { \"Paragraph with \"; strong(\"bold\"); \", \"; emph(\"italic\"); \", \"; s.code-span(ctx, \"inline code\"); \", \"; s.struck-span(ctx, \"struck\"); \" text and a \"; s.link-span(ctx, \"https://example.com/docs\", \"link\"); \". The first claim has a note,\"; \"¹\"; \" and a soft line break sits just before this sentence.\" })))"
+    },
+    {
+      "ix": 4,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, { \"A second paragraph cites the same note again\"; \"¹\"; \" and then a different one.\"; \"²\" }))"
+    },
+    {
+      "ix": 5,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"heading\")), s.heading(ctx, level: 2, number: (1,), todo: none, \"Ordered work\"))"
+    },
+    {
+      "ix": 6,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"list\")), s.list(ctx, ordered: true, start: 3, (s.flow(ctx, (s.paragraph(ctx, \"The list starts at three.\"),)), s.flow(ctx, (s.paragraph(ctx, { \"The second item has \"; s.code-span(ctx, \"code\"); \" and \"; strong(\"weight\"); \".\" }),)), s.flow(ctx, (s.paragraph(ctx, \"The third item wraps onto a second source line.\"),)))))"
+    },
+    {
+      "ix": 7,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"heading\")), s.heading(ctx, level: 3, number: (1, 1), todo: none, \"Tasks to do\"))"
+    },
+    {
+      "ix": 8,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"task-list\")), s.task-list(ctx, ((done: true, body: s.flow(ctx, (s.paragraph(ctx, \"Benchmark the old path\"),))), (done: false, body: s.flow(ctx, (s.paragraph(ctx, { \"Write the new path with \"; emph(\"care\") }),))), (done: false, body: s.flow(ctx, (s.paragraph(ctx, \"Ship it\"),))))))"
+    },
+    {
+      "ix": 9,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 15pt, right: 15pt, top: 0pt, bottom: s.gap(ctx, \"table\")), s.table(ctx, columns: (262.0689655172414, 131.0344827586207, 131.0344827586207, 235.86206896551724), align: (none, \"right\", \"center\", none), header: (s.paragraph(ctx, strong(\"Name\")), s.paragraph(ctx, align: \"right\", strong(\"Count\")), s.paragraph(ctx, align: \"center\", strong(\"Ratio\")), s.paragraph(ctx, strong(\"Notes\"))), rows: ((s.paragraph(ctx, \"alpha\"), s.paragraph(ctx, align: \"right\", \"12\"), s.paragraph(ctx, align: \"center\", \"0.50\"), s.paragraph(ctx, \"plain\")), (s.paragraph(ctx, \"beta_gamma\"), s.paragraph(ctx, align: \"right\", \"1,024\"), s.paragraph(ctx, align: \"center\", \"0.25\"), s.paragraph(ctx, { \"has \"; s.code-span(ctx, \"code\") })), (s.paragraph(ctx, \"delta\"), s.paragraph(ctx, align: \"right\", \"3\"), s.paragraph(ctx, align: \"center\", \"1.00\"), s.paragraph(ctx, { strong(\"bold\"); \" cell\" })))))"
+    },
+    {
+      "ix": 10,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 15pt, right: 15pt, top: 0pt, bottom: s.gap(ctx, \"code\")), s.code(ctx, lang: \"rust\", \"fn main() {\\n    let total: u32 = (1..=10).sum();\\n    println!(\\\"{total}\\\\t\\\\\\\"quoted\\\\\\\" \\\\\\\\ done\\\");\\n}\"))"
+    },
+    {
+      "ix": 11,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 15pt, right: 15pt, top: 0pt, bottom: s.gap(ctx, \"code\")), s.code(ctx, \"plain code, no language\\n  indented line\"))"
+    },
+    {
+      "ix": 12,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"quote\")), s.quote(ctx, s.flow(ctx, (s.paragraph(ctx, { \"A callout with \"; strong(\"emphasis\"); \" in it.\" }), s.paragraph(ctx, { \"Its second paragraph, with a note.\"; \"²\" })))))"
+    },
+    {
+      "ix": 13,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"notes-heading\")), s.notes-heading(ctx))"
+    },
+    {
+      "ix": 14,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"note\")), s.note(ctx, number: 1, { \"¹\"; \" \"; \"The shared note, with \"; emph(\"italics\"); \" and \"; s.code-span(ctx, \"code\"); \".\" }))"
+    },
+    {
+      "ix": 15,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"note\")), s.note(ctx, number: 2, { \"²\"; \" \"; \"A note defined over two lines of source.\" }))"
+    }
+  ]
+}

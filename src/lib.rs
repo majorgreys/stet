@@ -1,0 +1,24 @@
+//! stet: shows a markdown file as Typst-typeset block images in a Rex pane.
+pub mod app;
+pub mod backend;
+pub mod cache;
+pub mod cli;
+pub mod diagram;
+pub mod doc;
+pub mod draw;
+pub mod images;
+pub mod input;
+pub mod licenses;
+pub mod log;
+pub mod msg;
+pub mod open;
+pub mod out;
+pub mod page;
+pub mod render;
+pub mod review;
+pub mod rex;
+pub mod skill;
+pub mod style;
+pub mod typeset;
+pub mod view;
+pub mod watch;

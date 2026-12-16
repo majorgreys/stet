@@ -1,0 +1,64 @@
+#!/bin/sh
+# build-release: stet as one executable, dist/stet, for a Mac (Apple Silicon) that has Rex and
+# nothing else of stet's: no repo, no Rust, no Typst. See "Install" in the README.
+# The binary carries Typst, its fonts, the skill and the licences of all of it.
+#
+# The release is refused when NOTICES.txt (what `stet --licenses` prints) does not
+# match the crates in Cargo.lock. Write it again with:
+#   (STET_UPDATE_NOTICES=1 cargo test --release --test notices -- --ignored)
+set -e
+here=$(dirname "$(realpath "$0")")
+root=$(dirname "$here")
+cd "$root"
+say() { echo "build-release: $*" >&2; }
+[ "$(uname -s)-$(uname -m)" = Darwin-arm64 ] || { say "only macOS on Apple Silicon is built (this is $(uname -s) $(uname -m))"; exit 1; }
+command -v cargo > /dev/null || { say "no cargo on PATH"; exit 1; }
+
+# The licence check reads every crate of both Mac targets from cargo's registry.
+cargo fetch --locked
+# --target-dir: the binary is taken from here, whatever CARGO_TARGET_DIR or cargo's config say
+target=$root/target
+cargo test --release --locked --target-dir "$target" --test notices -- --ignored || {
+  say "NOTICES.txt is not current (or the check could not run): no release. To write it again:"
+  say "  (STET_UPDATE_NOTICES=1 cargo test --release --test notices -- --ignored)"
+  exit 1
+}
+# The binary names no folder of the machine that built it: the paths in its panic
+# locations are remapped, the repository to stet/, cargo's home to cargo/ and the
+# rest of the home folder to ~/ (of several prefixes that match, rustc takes the last).
+# RUSTFLAGS differ from a plain build's, so this build has a target directory of its
+# own and leaves bin/stet's alone.
+home=${HOME%/}
+cargo_home=${CARGO_HOME:-$home/.cargo}
+dist_target=$target/dist
+RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }--remap-path-prefix=$home=~ --remap-path-prefix=${cargo_home%/}=cargo --remap-path-prefix=$root=stet" \
+  cargo build --release --locked --target-dir "$dist_target"
+
+# (a source tree that is no git checkout builds too)
+commit=$(git rev-parse --short HEAD 2>/dev/null || echo unknown)
+[ -z "$(git status --porcelain --untracked-files=no 2>/dev/null)" ] || commit=$commit-dirty
+
+mkdir -p dist
+cp "$dist_target/release/stet" dist/stet.new
+# grep -a: the binary is read as text. A home path in it is a path the remap missed.
+if grep -a -q -F "$home" dist/stet.new; then
+  say "the new binary holds $home: a path was not remapped; no release. Where:"
+  strings dist/stet.new | grep -F "$home" | head -5 >&2
+  rm -f dist/stet.new
+  exit 1
+fi
+# the linker signs what it writes (ad hoc); arm64 macOS runs nothing unsigned
+codesign -v dist/stet.new 2>/dev/null || codesign --force --sign - dist/stet.new
+codesign -v dist/stet.new
+# The new binary is checked before it takes dist/stet's place: a release that is refused
+# leaves the dist/stet and dist/NOTICES.txt of the last good one.
+dist/stet.new --licenses > dist/NOTICES.txt.new
+cmp -s dist/NOTICES.txt.new NOTICES.txt || {
+  rm -f dist/stet.new dist/NOTICES.txt.new
+  say "the new binary's --licenses is not NOTICES.txt: it was not built from this tree; no release"
+  exit 1
+}
+# mv, not cp over the old file: macOS kills a signed program whose file was written over
+mv dist/stet.new dist/stet
+mv dist/NOTICES.txt.new dist/NOTICES.txt
+say "$root/dist/stet ($(dist/stet --version), $(du -h dist/stet | cut -f1 | tr -d ' '), $commit)"

@@ -1,0 +1,223 @@
+{
+ "started": "2026-11-30 08:04:26",
+ "only": [
+  "single",
+  "crop",
+  "file",
+  "sync"
+ ],
+ "steps": [
+  {
+   "probe": "single",
+   "step": "1500x1500 (9000000 bytes)",
+   "question": "green block?",
+   "answer": "y",
+   "replies": [
+    [
+     "i=51",
+     "OK"
+    ]
+   ],
+   "at": "09:14:27"
+  },
+  {
+   "probe": "single",
+   "step": "2000x2000 (16000000 bytes)",
+   "question": "green block?",
+   "answer": "y",
+   "replies": [
+    [
+     "i=51",
+     "OK"
+    ]
+   ],
+   "at": "09:14:35"
+  },
+  {
+   "probe": "single",
+   "step": "3000x3000 (36000000 bytes)",
+   "question": "green block?",
+   "answer": "y",
+   "replies": [
+    [
+     "i=51",
+     "OK"
+    ]
+   ],
+   "at": "09:14:41"
+  },
+  {
+   "probe": "single",
+   "step": "4093x4093 (67010596 bytes)",
+   "question": "green block?",
+   "answer": "y",
+   "replies": [
+    [
+     "i=51",
+     "OK"
+    ]
+   ],
+   "at": "09:14:55"
+  },
+  {
+   "probe": "single",
+   "step": "5000x5000 (100000000 bytes)",
+   "question": "green block?",
+   "answer": "y",
+   "replies": [
+    [
+     "i=51",
+     "OK"
+    ]
+   ],
+   "at": "09:15:06"
+  },
+  {
+   "probe": "single",
+   "step": "5793x5793 (134235396 bytes)",
+   "question": "green block?",
+   "answer": "n",
+   "replies": [
+    [
+     "i=51",
+     "ENOMEM: out of memory"
+    ]
+   ],
+   "at": "09:15:16"
+  },
+  {
+   "probe": "crop",
+   "step": "virtual green",
+   "question": "green only?",
+   "answer": "y",
+   "replies": [
+    [
+     "i=21",
+     "OK"
+    ],
+    [
+     "i=21,p=5",
+     "OK"
+    ]
+   ],
+   "at": "09:15:33"
+  },
+  {
+   "probe": "crop",
+   "step": "virtual moved",
+   "question": "magenta only?",
+   "answer": "n",
+   "replies": [
+    [
+     "i=21,p=5",
+     "OK"
+    ]
+   ],
+   "at": "09:15:59"
+  },
+  {
+   "probe": "crop",
+   "step": "direct green",
+   "question": "green only?",
+   "answer": "y",
+   "replies": [
+    [
+     "i=21",
+     "OK"
+    ],
+    [
+     "i=21,p=5",
+     "OK"
+    ]
+   ],
+   "at": "09:16:04"
+  },
+  {
+   "probe": "crop",
+   "step": "direct moved",
+   "question": "magenta only?",
+   "answer": "y",
+   "replies": [
+    [
+     "i=21,p=5",
+     "OK"
+    ]
+   ],
+   "at": "09:16:07"
+  },
+  {
+   "probe": "file",
+   "step": "t=f /tmp/scratchpad/phone-probe-phone/green.png",
+   "question": "green block?",
+   "answer": "y",
+   "replies": [
+    [
+     "i=31",
+     "OK"
+    ]
+   ],
+   "at": "09:16:13"
+  },
+  {
+   "probe": "file",
+   "step": "t=t /var/folders/rv/ll04d7y930zdbbv176tgnlhm0000gn/T/tty-graphics-protocol-stet-probe.png (deleted)",
+   "question": "green block?",
+   "answer": "y",
+   "replies": [
+    [
+     "i=31",
+     "OK"
+    ]
+   ],
+   "at": "09:20:40"
+  },
+  {
+   "probe": "sync",
+   "step": "off",
+   "question": "grew row by row?",
+   "answer": "y",
+   "replies": [
+    [
+     "i=41",
+     "OK"
+    ]
+   ],
+   "at": "09:20:58"
+  },
+  {
+   "probe": "sync",
+   "step": "on",
+   "question": "appeared all at once?",
+   "answer": "y",
+   "replies": [
+    [
+     "i=42",
+     "OK"
+    ]
+   ],
+   "at": "09:22:24"
+  }
+ ],
+ "rex": "0.1.0-preview.25",
+ "apps": [
+  {
+   "kind": "app",
+   "platform": "macos",
+   "name": "Rex",
+   "version": "0.1.0-preview.37",
+   "label": "night",
+   "client_id": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b"
+  }
+ ],
+ "block": "block:01a22c8e-80c2-7a0e-bba1-104d5e153ca1",
+ "cell_px": [
+  25,
+  55
+ ],
+ "cell_reply": "'\\x1b[6;55;25t'",
+ "sync_reply": {
+  "raw": "b'\\x1b[?2026;2$y'",
+  "Ps": 2
+ },
+ "finished": "09:22:24"
+}

@@ -1,0 +1,21 @@
+# Tasks
+
+Commits are titled `measure-phone-remote X.Y: …` and end with the Co-Authored-By line of the agent that helped write them.
+
+## 1. stet says when
+
+- [x] 1.1 `STET_BYTES` gets `input KIND T` when an input is taken and `at N T` after frame N's line, T in ms since the epoch. No time is read without `STET_BYTES`. `verify/check.py` passes over both lines wherever it reads the file, and `total` is unchanged. Tests in `src/out.rs` and beside the app's key tests: a key gives `input key`, its frame, then `at` with a time not before the input's; a scroll event gives `input wheel`; without the variable nothing is written. `cargo test` passes; `verify/verify.sh` passes steps 2, 3 and 7. Commit.
+- [x] 1.2 `STET_MARK=1`: the top left cell of the pane is a solid block in the next of four colours in the first frame after each input, and stays in other frames; that frame's `at` line ends `mark K`. Tests: the cell's colour after one, two and five inputs; a frame caused by a rendered image keeps it and has no `mark`; without the variable the cell is the pane's own. The README's settings table gets `STET_MARK` and the new lines of `STET_BYTES`. Commit.
+
+## 2. The run
+
+- [x] 2.1 `verify/phone/make_docs.py DIR` writes `report.md` (about 3,000 words of prose, lists and inline code) and `figures.md` (eight mermaid diagrams and four SVG charts) from a fixed seed: the same pages every run, no two blocks alike, nothing private. They are made at run time, not committed. `make_doc` is used from where it is. Test (`tests/render.rs`): both typeset with no error block and no failed page, and `figures.md` has twelve figures. Commit.
+- [x] 2.2 `verify/phone.sh NAME [DOCUMENT…]`: the checks before a run (inside Rex, `tailscale`, `jq`, a built stet, an iOS client connected), the tab, the wait for the phone to own the pane, the ten steps with `idle` awaited after each, the phone's `TxBytes` before and after each step and over 5 idle seconds, `tailscale ping` ×10 and the path before and after, the prompts for the sleep and the swipes, and everything written to `verify/out/phone/NAME/` (`steps.tsv`, the `.bytes` and `.log` of each stet, `link.json`). It closes its tab when it ends or is interrupted, and touches no other pane. Test: a run named `dry` on the Mac with `PHONE_SH_ANY_CLIENT=1` (the Mac app standing in for the phone) writes a `steps.tsv` with a row a step and bytes in every row. Commit.
+- [x] 2.3 `verify/glass.py RECORDING RUNDIR`: the marker found by colour, its steps matched to the `at … mark` lines, and per step `arrive`, `settle` and `unfinished` (with the worst fraction), per swipe the moves a second and the longest freeze; a table (`glass.tsv`) and a summary printed. It refuses a recording whose steps do not match and says where. Tests (`python3 -m unittest` beside it): a synthetic recording made with `ffmpeg` from drawn frames (a marker that steps, a region that fills in over known frames) gives the known times within one frame; a recording with a step missing is refused. Commit.
+- [x] 2.4 `verify/README.md` says how to run a phone measurement, start to finish, what each column means, and that key-to-glass is an estimate. Commit.
+
+## 3. The baseline
+
+- [x] 3.1 Tahir runs `verify/phone.sh wifi` at home with the screen recording, and sends the recording over; `glass.py` reads it. Anything that makes the run awkward on the phone is fixed before the other links are measured. Commit any fix.
+- [ ] 3.2 (Left for later on 15 December 2026, with Wi-Fi alone measured.) Tahir runs `cellular`, and `3g` and `bad` if Network Link Conditioner is there. `verify/phone/RESULTS.md` gets the dated baseline: the links, the three tables a link, the swipes, and the ranked list of what the reader waits for, each with the numbers that say so. `docs/roadmap.md`'s Performance item records the baseline in a paragraph and links to it. Commit.
+- [ ] 3.3 Tahir reads the baseline and sets the targets; they are written at the top of `RESULTS.md`, and `openspec/changes/public-release` names them as its gate (its proposal and its first task of section 6). The optimisation changes the ranked list calls for are named in the roadmap, in order, each to be proposed on its own. Commit.

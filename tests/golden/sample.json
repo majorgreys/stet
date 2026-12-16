@@ -1,0 +1,600 @@
+{
+  "settings": {
+    "w": 800,
+    "h": 600,
+    "scale": 2,
+    "dark": false,
+    "compact": false,
+    "justify": false,
+    "size": 18,
+    "embolden": 0.3
+  },
+  "blocks": [
+    {
+      "kind": "title",
+      "text": "The Quiet Authority of Evidence"
+    },
+    {
+      "kind": "subtitle",
+      "text": "Notes on displaying information in a terminal, set in the manner of Edward Tufte"
+    },
+    {
+      "kind": "epigraph",
+      "text": "The commonality between science and art is in trying to see profoundly — to develop strategies of seeing and showing.",
+      "textBare": "The commonality between science and art is in trying to see profoundly — to develop strategies of seeing and showing.",
+      "footer": "Edward Tufte",
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "A terminal is usually a grid of characters, but nothing in the protocol insists on it. Modern emulators accept images through the kitty graphics protocol,"
+          },
+          {
+            "t": "¹",
+            "note": true
+          },
+          {
+            "t": " which means a program may paint every pixel of its pane and still live alongside your shell, your editor and your agents. This document is drawn that way: a native GPU renderer lays out the page, reads it back, and hands the frame to the terminal."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "spans": [
+            {
+              "t": "¹",
+              "note": true
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "The protocol was designed by Kovid Goyal for the kitty terminal and has since been adopted by Ghostty, WezTerm, Konsole and Rex."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "The layout borrows from Tufte's books without copying them. Body text sits in a single column about seventy characters wide that reflows to any pane, down to a phone."
+          },
+          {
+            "t": "²",
+            "note": true
+          },
+          {
+            "t": " Headings are italic and quiet; figures are captioned beneath; notes gather at the end."
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 2,
+          "spans": [
+            {
+              "t": "²",
+              "note": true
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "Tufte's own books put notes in a wide margin. A terminal pane is rarely wide enough, so here they become endnotes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "depth": 2,
+      "text": "Data-ink"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "Tufte asks us to maximise the "
+          },
+          {
+            "t": "data-ink ratio",
+            "i": true
+          },
+          {
+            "t": ": the share of a graphic's ink that presents data, rather than frames, grids or decoration. The slopegraph below has no axes, no gridlines and no legend, yet every number is legible and every change visible at a glance."
+          },
+          {
+            "t": "³",
+            "note": true
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 3,
+          "spans": [
+            {
+              "t": "³",
+              "note": true
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "After the slopegraph in "
+            },
+            {
+              "t": "The Visual Display of Quantitative Information",
+              "i": true
+            },
+            {
+              "t": " (1983), p. 158. Values are as printed there."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "Read it top to bottom and you see ranking; read it left to right and you see change. Sweden and the Netherlands climb steeply while Britain alone declines. Nothing more is needed."
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "heading",
+      "depth": 2,
+      "text": "The best statistical graphic ever drawn"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "Charles Joseph Minard's 1869 map of Napoleon's Russian campaign plots six variables on a single plane: the army's size, its location in two dimensions, its direction, the temperature on the retreat, and the dates."
+          },
+          {
+            "t": "⁴",
+            "note": true
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 4,
+          "spans": [
+            {
+              "t": "⁴",
+              "note": true
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "Tufte calls it \"probably the best statistical graphic ever drawn\". Image: Wikimedia Commons, public domain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "depth": 2,
+      "text": "Diagrams as text"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "Diagrams written in Mermaid are rendered by Pele, a small dependency-free renderer, then rasterised with the same typeface as the text so that a figure reads as part of the page rather than a screenshot pasted into it."
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "The path a single frame takes, from a keypress to the glass, is short enough to draw:"
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "heading",
+      "depth": 2,
+      "text": "Small multiples, tables and code"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "When a comparison matters, keep it within the eyespan. A plain table, ruled lightly, often beats a chart:"
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "table",
+        "align": [
+          null,
+          "right",
+          "right"
+        ],
+        "header": [
+          [
+            {
+              "t": "Transport"
+            }
+          ],
+          [
+            {
+              "t": "Frames per second"
+            }
+          ],
+          [
+            {
+              "t": "Bytes on the pty"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "Direct (base64)"
+              }
+            ],
+            [
+              {
+                "t": "6"
+              }
+            ],
+            [
+              {
+                "t": "~2 MB"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "Temporary file"
+              }
+            ],
+            [
+              {
+                "t": "130"
+              }
+            ],
+            [
+              {
+                "t": "~120 B"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "Shared memory"
+              }
+            ],
+            [
+              {
+                "t": "143"
+              }
+            ],
+            [
+              {
+                "t": "~100 B"
+              }
+            ]
+          ]
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "And when the subject is a program, show the program:"
+          },
+          {
+            "t": "⁵",
+            "note": true
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 5,
+          "spans": [
+            {
+              "t": "⁵",
+              "note": true
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "Code blocks keep a monospaced face and a faint wash, so they read as quotation rather than prose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "code",
+        "lang": "ts",
+        "code": "const { svg } = render(`flowchart LR\n  A[Markdown] --> B[Figure]`)"
+      },
+      "notes": []
+    },
+    {
+      "kind": "rule"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "Above all else, show the data. "
+          },
+          {
+            "t": "The rest is commentary.",
+            "i": true
+          }
+        ]
+      },
+      "notes": []
+    }
+  ],
+  "rows": [
+    {
+      "ix": 1,
+      "wide": false
+    },
+    {
+      "ix": 2,
+      "wide": false
+    },
+    {
+      "ix": 3,
+      "wide": false
+    },
+    {
+      "ix": 4,
+      "wide": false
+    },
+    {
+      "ix": 5,
+      "wide": false
+    },
+    {
+      "ix": 6,
+      "wide": false
+    },
+    {
+      "ix": 7,
+      "wide": false
+    },
+    {
+      "ix": 8,
+      "wide": false
+    },
+    {
+      "ix": 9,
+      "wide": false
+    },
+    {
+      "ix": 10,
+      "wide": false
+    },
+    {
+      "ix": 11,
+      "wide": false
+    },
+    {
+      "ix": 12,
+      "wide": false
+    },
+    {
+      "ix": 13,
+      "wide": false
+    },
+    {
+      "ix": 14,
+      "wide": false
+    },
+    {
+      "ix": 15,
+      "wide": false
+    },
+    {
+      "ix": 16,
+      "wide": true
+    },
+    {
+      "ix": 17,
+      "wide": false
+    },
+    {
+      "ix": 18,
+      "wide": true
+    },
+    {
+      "ix": 19,
+      "wide": false
+    },
+    {
+      "ix": 20,
+      "wide": false
+    },
+    {
+      "ix": 21,
+      "wide": false
+    },
+    {
+      "ix": 22,
+      "wide": false
+    },
+    {
+      "ix": 23,
+      "wide": false
+    },
+    {
+      "ix": 24,
+      "wide": false
+    },
+    {
+      "ix": 25,
+      "wide": false
+    },
+    {
+      "ix": 26,
+      "wide": false
+    }
+  ],
+  "preamble": "#import \"/stet-style/house.typ\" as house\n#import \"/stet-style/tufte.typ\" as s\n#let ctx = (house.stet-context)(dictionary(s), (page: 800, width: 684, wide: 760, size: 18, dark: false, compact: false, justify: false, embolden: 0.3, scale: 2))\n#show: s.setup.with(ctx, \"/theme.tmTheme\")",
+  "pages": [
+    {
+      "ix": 1,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"title\")), s.title(ctx, \"The Quiet Authority of Evidence\"))"
+    },
+    {
+      "ix": 2,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"subtitle\")), s.subtitle(ctx, \"Notes on displaying information in a terminal, set in the manner of Edward Tufte\"))"
+    },
+    {
+      "ix": 3,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"epigraph\")), s.epigraph(ctx, footer: \"Edward Tufte\", \"The commonality between science and art is in trying to see profoundly — to develop strategies of seeing and showing.\"))"
+    },
+    {
+      "ix": 4,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, { \"A terminal is usually a grid of characters, but nothing in the protocol insists on it. Modern emulators accept images through the kitty graphics protocol,\"; \"¹\"; \" which means a program may paint every pixel of its pane and still live alongside your shell, your editor and your agents. This document is drawn that way: a native GPU renderer lays out the page, reads it back, and hands the frame to the terminal.\" }))"
+    },
+    {
+      "ix": 5,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, { \"The layout borrows from Tufte's books without copying them. Body text sits in a single column about seventy characters wide that reflows to any pane, down to a phone.\"; \"²\"; \" Headings are italic and quiet; figures are captioned beneath; notes gather at the end.\" }))"
+    },
+    {
+      "ix": 6,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"heading\")), s.heading(ctx, level: 2, number: (1,), todo: none, \"Data-ink\"))"
+    },
+    {
+      "ix": 7,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, { \"Tufte asks us to maximise the \"; emph(\"data-ink ratio\"); \": the share of a graphic's ink that presents data, rather than frames, grids or decoration. The slopegraph below has no axes, no gridlines and no legend, yet every number is legible and every change visible at a glance.\"; \"³\" }))"
+    },
+    {
+      "ix": 8,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, \"Read it top to bottom and you see ranking; read it left to right and you see change. Sweden and the Netherlands climb steeply while Britain alone declines. Nothing more is needed.\"))"
+    },
+    {
+      "ix": 9,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"heading\")), s.heading(ctx, level: 2, number: (2,), todo: none, \"The best statistical graphic ever drawn\"))"
+    },
+    {
+      "ix": 10,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, { \"Charles Joseph Minard's 1869 map of Napoleon's Russian campaign plots six variables on a single plane: the army's size, its location in two dimensions, its direction, the temperature on the retreat, and the dates.\"; \"⁴\" }))"
+    },
+    {
+      "ix": 11,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"heading\")), s.heading(ctx, level: 2, number: (3,), todo: none, \"Diagrams as text\"))"
+    },
+    {
+      "ix": 12,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, \"Diagrams written in Mermaid are rendered by Pele, a small dependency-free renderer, then rasterised with the same typeface as the text so that a figure reads as part of the page rather than a screenshot pasted into it.\"))"
+    },
+    {
+      "ix": 13,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, \"The path a single frame takes, from a keypress to the glass, is short enough to draw:\"))"
+    },
+    {
+      "ix": 14,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"heading\")), s.heading(ctx, level: 2, number: (4,), todo: none, \"Small multiples, tables and code\"))"
+    },
+    {
+      "ix": 15,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, \"When a comparison matters, keep it within the eyespan. A plain table, ruled lightly, often beats a chart:\"))"
+    },
+    {
+      "ix": 16,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 15pt, right: 15pt, top: 0pt, bottom: s.gap(ctx, \"table\")), s.table(ctx, columns: (237.5, 269.1666666666667, 253.33333333333334), align: (none, \"right\", \"right\"), header: (s.paragraph(ctx, strong(\"Transport\")), s.paragraph(ctx, align: \"right\", strong(\"Frames per second\")), s.paragraph(ctx, align: \"right\", strong(\"Bytes on the pty\"))), rows: ((s.paragraph(ctx, \"Direct (base64)\"), s.paragraph(ctx, align: \"right\", \"6\"), s.paragraph(ctx, align: \"right\", \"~2 MB\")), (s.paragraph(ctx, \"Temporary file\"), s.paragraph(ctx, align: \"right\", \"130\"), s.paragraph(ctx, align: \"right\", \"~120 B\")), (s.paragraph(ctx, \"Shared memory\"), s.paragraph(ctx, align: \"right\", \"143\"), s.paragraph(ctx, align: \"right\", \"~100 B\")))))"
+    },
+    {
+      "ix": 17,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, { \"And when the subject is a program, show the program:\"; \"⁵\" }))"
+    },
+    {
+      "ix": 18,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 15pt, right: 15pt, top: 0pt, bottom: s.gap(ctx, \"code\")), s.code(ctx, lang: \"ts\", \"const { svg } = render(`flowchart LR\\n  A[Markdown] --> B[Figure]`)\"))"
+    },
+    {
+      "ix": 19,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"rule\")), s.rule(ctx))"
+    },
+    {
+      "ix": 20,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, { \"Above all else, show the data. \"; emph(\"The rest is commentary.\") }))"
+    },
+    {
+      "ix": 21,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"notes-heading\")), s.notes-heading(ctx))"
+    },
+    {
+      "ix": 22,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"note\")), s.note(ctx, number: 1, { \"¹\"; \" \"; \"The protocol was designed by Kovid Goyal for the kitty terminal and has since been adopted by Ghostty, WezTerm, Konsole and Rex.\" }))"
+    },
+    {
+      "ix": 23,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"note\")), s.note(ctx, number: 2, { \"²\"; \" \"; \"Tufte's own books put notes in a wide margin. A terminal pane is rarely wide enough, so here they become endnotes.\" }))"
+    },
+    {
+      "ix": 24,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"note\")), s.note(ctx, number: 3, { \"³\"; \" \"; \"After the slopegraph in \"; emph(\"The Visual Display of Quantitative Information\"); \" (1983), p. 158. Values are as printed there.\" }))"
+    },
+    {
+      "ix": 25,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"note\")), s.note(ctx, number: 4, { \"⁴\"; \" \"; \"Tufte calls it \\\"probably the best statistical graphic ever drawn\\\". Image: Wikimedia Commons, public domain.\" }))"
+    },
+    {
+      "ix": 26,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"note\")), s.note(ctx, number: 5, { \"⁵\"; \" \"; \"Code blocks keep a monospaced face and a faint wash, so they read as quotation rather than prose.\" }))"
+    }
+  ]
+}

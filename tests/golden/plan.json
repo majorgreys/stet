@@ -1,0 +1,518 @@
+{
+  "settings": {
+    "w": 800,
+    "h": 600,
+    "scale": 2,
+    "dark": false,
+    "compact": false,
+    "justify": false,
+    "size": 18,
+    "embolden": 0.3
+  },
+  "blocks": [
+    {
+      "kind": "title",
+      "text": "Plan: migrate session store to SQLite"
+    },
+    {
+      "kind": "subtitle",
+      "text": "Agent report · 22 Nov 2026 · branch session-sqlite"
+    },
+    {
+      "kind": "heading",
+      "depth": 2,
+      "text": "Summary"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "The session store currently writes one JSON file per session under "
+          },
+          {
+            "t": "~/.rex/sessions/",
+            "code": true
+          },
+          {
+            "t": ". With 4,000+ sessions, startup scans take "
+          },
+          {
+            "t": "1.8 s",
+            "b": true
+          },
+          {
+            "t": ". This plan moves sessions into a single SQLite database with WAL mode, cutting cold start to an estimated "
+          },
+          {
+            "t": "120 ms",
+            "b": true
+          },
+          {
+            "t": "."
+          },
+          {
+            "t": "¹",
+            "note": true
+          }
+        ]
+      },
+      "notes": [
+        {
+          "n": 1,
+          "spans": [
+            {
+              "t": "¹",
+              "note": true
+            },
+            {
+              "t": " "
+            },
+            {
+              "t": "Measured on the 4,213-session corpus on an M3 Pro; see "
+            },
+            {
+              "t": "bench/startup.rs",
+              "code": true
+            },
+            {
+              "t": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "depth": 2,
+      "text": "Findings"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "list",
+        "ordered": true,
+        "start": 1,
+        "items": [
+          {
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "SessionStore::load_all",
+                    "code": true
+                  },
+                  {
+                    "t": " reads every file synchronously on the main thread."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "Writes are not atomic — a crash mid-write left 3 corrupt files in the test corpus."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "Nothing indexes by "
+                  },
+                  {
+                    "t": "last_active",
+                    "code": true
+                  },
+                  {
+                    "t": ", so the sidebar sorts in memory."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "table",
+        "align": [
+          null,
+          "right",
+          "right",
+          null
+        ],
+        "header": [
+          [
+            {
+              "t": "Approach"
+            }
+          ],
+          [
+            {
+              "t": "Cold start"
+            }
+          ],
+          [
+            {
+              "t": "Write latency"
+            }
+          ],
+          [
+            {
+              "t": "Risk"
+            }
+          ]
+        ],
+        "rows": [
+          [
+            [
+              {
+                "t": "JSON files (today)"
+              }
+            ],
+            [
+              {
+                "t": "1.8 s"
+              }
+            ],
+            [
+              {
+                "t": "2 ms"
+              }
+            ],
+            [
+              {
+                "t": "—"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "SQLite + WAL"
+              }
+            ],
+            [
+              {
+                "t": "120 ms"
+              }
+            ],
+            [
+              {
+                "t": "0.4 ms"
+              }
+            ],
+            [
+              {
+                "t": "Low"
+              }
+            ]
+          ],
+          [
+            [
+              {
+                "t": "sled"
+              }
+            ],
+            [
+              {
+                "t": "200 ms"
+              }
+            ],
+            [
+              {
+                "t": "0.3 ms"
+              }
+            ],
+            [
+              {
+                "t": "Medium"
+              }
+            ]
+          ]
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "heading",
+      "depth": 2,
+      "text": "Design"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "The migrator runs once, then renames the old directory to "
+          },
+          {
+            "t": "sessions.bak",
+            "code": true
+          },
+          {
+            "t": "."
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "code",
+        "lang": "rust",
+        "code": "pub fn open(path: &Path) -> Result<Store> {\n    let conn = Connection::open(path)?;\n    conn.pragma_update(None, \"journal_mode\", \"WAL\")?;\n    conn.execute_batch(include_str!(\"schema.sql\"))?;\n    Ok(Store { conn })\n}"
+      },
+      "notes": []
+    },
+    {
+      "kind": "heading",
+      "depth": 2,
+      "text": "Tasks"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "list",
+        "ordered": false,
+        "start": 1,
+        "items": [
+          {
+            "task": true,
+            "done": true,
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "Benchmark current startup"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "task": true,
+            "done": true,
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "Prototype schema"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "task": true,
+            "done": false,
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "Write migrator with rollback"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "task": true,
+            "done": false,
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "Update sidebar query to use the "
+                  },
+                  {
+                    "t": "last_active",
+                    "code": true
+                  },
+                  {
+                    "t": " index"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "quote",
+        "blocks": [
+          {
+            "kind": "para",
+            "spans": [
+              {
+                "t": "Risk:",
+                "b": true
+              },
+              {
+                "t": " users on network home directories may see SQLite locking issues; fall back to "
+              },
+              {
+                "t": "journal_mode=DELETE",
+                "code": true
+              },
+              {
+                "t": " when the path is on NFS."
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    }
+  ],
+  "rows": [
+    {
+      "ix": 1,
+      "wide": false
+    },
+    {
+      "ix": 2,
+      "wide": false
+    },
+    {
+      "ix": 3,
+      "wide": false
+    },
+    {
+      "ix": 4,
+      "wide": false
+    },
+    {
+      "ix": 5,
+      "wide": false
+    },
+    {
+      "ix": 6,
+      "wide": false
+    },
+    {
+      "ix": 7,
+      "wide": true
+    },
+    {
+      "ix": 8,
+      "wide": false
+    },
+    {
+      "ix": 9,
+      "wide": false
+    },
+    {
+      "ix": 10,
+      "wide": true
+    },
+    {
+      "ix": 11,
+      "wide": false
+    },
+    {
+      "ix": 12,
+      "wide": false
+    },
+    {
+      "ix": 13,
+      "wide": false
+    },
+    {
+      "ix": 14,
+      "wide": false
+    },
+    {
+      "ix": 15,
+      "wide": false
+    }
+  ],
+  "preamble": "#import \"/stet-style/house.typ\" as house\n#import \"/stet-style/tufte.typ\" as s\n#let ctx = (house.stet-context)(dictionary(s), (page: 800, width: 684, wide: 760, size: 18, dark: false, compact: false, justify: false, embolden: 0.3, scale: 2))\n#show: s.setup.with(ctx, \"/theme.tmTheme\")",
+  "pages": [
+    {
+      "ix": 1,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"title\")), s.title(ctx, \"Plan: migrate session store to SQLite\"))"
+    },
+    {
+      "ix": 2,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"subtitle\")), s.subtitle(ctx, \"Agent report · 22 Nov 2026 · branch session-sqlite\"))"
+    },
+    {
+      "ix": 3,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"heading\")), s.heading(ctx, level: 2, number: (1,), todo: none, \"Summary\"))"
+    },
+    {
+      "ix": 4,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, { \"The session store currently writes one JSON file per session under \"; s.code-span(ctx, \"~/.rex/sessions/\"); \". With 4,000+ sessions, startup scans take \"; strong(\"1.8 s\"); \". This plan moves sessions into a single SQLite database with WAL mode, cutting cold start to an estimated \"; strong(\"120 ms\"); \".\"; \"¹\" }))"
+    },
+    {
+      "ix": 5,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"heading\")), s.heading(ctx, level: 2, number: (2,), todo: none, \"Findings\"))"
+    },
+    {
+      "ix": 6,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"list\")), s.list(ctx, ordered: true, start: 1, (s.flow(ctx, (s.paragraph(ctx, { s.code-span(ctx, \"SessionStore::​load_​all\"); \" reads every file synchronously on the main thread.\" }),)), s.flow(ctx, (s.paragraph(ctx, \"Writes are not atomic — a crash mid-write left 3 corrupt files in the test corpus.\"),)), s.flow(ctx, (s.paragraph(ctx, { \"Nothing indexes by \"; s.code-span(ctx, \"last_active\"); \", so the sidebar sorts in memory.\" }),)))))"
+    },
+    {
+      "ix": 7,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 15pt, right: 15pt, top: 0pt, bottom: s.gap(ctx, \"table\")), s.table(ctx, columns: (291.06382978723406, 161.70212765957447, 210.2127659574468, 97.02127659574468), align: (none, \"right\", \"right\", none), header: (s.paragraph(ctx, strong(\"Approach\")), s.paragraph(ctx, align: \"right\", strong(\"Cold start\")), s.paragraph(ctx, align: \"right\", strong(\"Write latency\")), s.paragraph(ctx, strong(\"Risk\"))), rows: ((s.paragraph(ctx, \"JSON files (today)\"), s.paragraph(ctx, align: \"right\", \"1.8 s\"), s.paragraph(ctx, align: \"right\", \"2 ms\"), s.paragraph(ctx, \"—\")), (s.paragraph(ctx, \"SQLite + WAL\"), s.paragraph(ctx, align: \"right\", \"120 ms\"), s.paragraph(ctx, align: \"right\", \"0.4 ms\"), s.paragraph(ctx, \"Low\")), (s.paragraph(ctx, \"sled\"), s.paragraph(ctx, align: \"right\", \"200 ms\"), s.paragraph(ctx, align: \"right\", \"0.3 ms\"), s.paragraph(ctx, \"Medium\")))))"
+    },
+    {
+      "ix": 8,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"heading\")), s.heading(ctx, level: 2, number: (3,), todo: none, \"Design\"))"
+    },
+    {
+      "ix": 9,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, { \"The migrator runs once, then renames the old directory to \"; s.code-span(ctx, \"sessions.bak\"); \".\" }))"
+    },
+    {
+      "ix": 10,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 15pt, right: 15pt, top: 0pt, bottom: s.gap(ctx, \"code\")), s.code(ctx, lang: \"rust\", \"pub fn open(path: &Path) -> Result<Store> {\\n    let conn = Connection::open(path)?;\\n    conn.pragma_update(None, \\\"journal_mode\\\", \\\"WAL\\\")?;\\n    conn.execute_batch(include_str!(\\\"schema.sql\\\"))?;\\n    Ok(Store { conn })\\n}\"))"
+    },
+    {
+      "ix": 11,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"heading\")), s.heading(ctx, level: 2, number: (4,), todo: none, \"Tasks\"))"
+    },
+    {
+      "ix": 12,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"task-list\")), s.task-list(ctx, ((done: true, body: s.flow(ctx, (s.paragraph(ctx, \"Benchmark current startup\"),))), (done: true, body: s.flow(ctx, (s.paragraph(ctx, \"Prototype schema\"),))), (done: false, body: s.flow(ctx, (s.paragraph(ctx, \"Write migrator with rollback\"),))), (done: false, body: s.flow(ctx, (s.paragraph(ctx, { \"Update sidebar query to use the \"; s.code-span(ctx, \"last_active\"); \" index\" }),))))))"
+    },
+    {
+      "ix": 13,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"quote\")), s.quote(ctx, s.flow(ctx, (s.paragraph(ctx, { strong(\"Risk:\"); \" users on network home directories may see SQLite locking issues; fall back to \"; s.code-span(ctx, \"journal_​mode=​DELETE\"); \" when the path is on NFS.\" }),))))"
+    },
+    {
+      "ix": 14,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"notes-heading\")), s.notes-heading(ctx))"
+    },
+    {
+      "ix": 15,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"note\")), s.note(ctx, number: 1, { \"¹\"; \" \"; \"Measured on the 4,213-session corpus on an M3 Pro; see \"; s.code-span(ctx, \"bench/startup.rs\"); \".\" }))"
+    }
+  ]
+}

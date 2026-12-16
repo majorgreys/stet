@@ -1,0 +1,45 @@
+schema: spec-driven
+
+context: |
+  stet typesets markdown in a terminal pane (Rex only) and sends review quotes and notes back to the agent beside it.
+  Write specs about what the user sees and does, in plain short sentences; name keys, commands and files exactly.
+  docs/roadmap.md holds the why and the milestones; a milestone's work is one or more changes here.
+  The built-in style tufte must stay pixel-identical (tests/pixels.rs); raise VERSION in src/typeset.rs whenever the typesetting changes.
+  stet is written with coding agents and says so: a commit an agent wrote or helped write ends with its Co-Authored-By line.
+
+rules:
+  proposal:
+    - Say what is out of scope.
+  tasks:
+    - Each task ends with the tests that prove it and a commit.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

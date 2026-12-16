@@ -1,0 +1,429 @@
+{
+  "settings": {
+    "w": 800,
+    "h": 600,
+    "scale": 2,
+    "dark": false,
+    "compact": false,
+    "justify": false,
+    "size": 18,
+    "embolden": 0.3
+  },
+  "blocks": [
+    {
+      "kind": "title",
+      "text": "Edge cases"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "A plain paragraph follows the title, so there is no subtitle here."
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "epigraph",
+      "text": "Simplicity is prerequisite for reliability.",
+      "textBare": "Simplicity is prerequisite for reliability.",
+      "footer": "Edsger W. Dijkstra",
+      "notes": []
+    },
+    {
+      "kind": "heading",
+      "depth": 2,
+      "text": "Using foobar and bazqux in a heading"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "See "
+          },
+          {
+            "t": "https://example.com/a/very/long/path_with_underscores/and-dashes?query=1&other=two",
+            "href": "https://example.com/a/very/long/path_with_underscores/and-dashes?query=1&other=two"
+          },
+          {
+            "t": " for details, or "
+          },
+          {
+            "t": "https://example.org",
+            "href": "https://example.org"
+          },
+          {
+            "t": "."
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "A long identifier, session_store_migration_plan_final_v2_really_final.rs, has to break somewhere."
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "rule"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "<div class=\"note\">\nAn HTML block.\n</div>"
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "Text with an inline <kbd>Ctrl</kbd> tag, a hard break\nafter it, an escaped *star* and an entity &amp; a \"quote\"."
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "heading",
+      "depth": 3,
+      "text": "Nested things"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "list",
+        "ordered": false,
+        "start": 1,
+        "items": [
+          {
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "A bullet with a nested list:"
+                  }
+                ]
+              },
+              {
+                "kind": "list",
+                "ordered": false,
+                "start": 1,
+                "items": [
+                  {
+                    "blocks": [
+                      {
+                        "kind": "para",
+                        "spans": [
+                          {
+                            "t": "inner one"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "kind": "para",
+                        "spans": [
+                          {
+                            "t": "inner two with [^missing] left alone"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "A bullet holding code:"
+                  }
+                ]
+              },
+              {
+                "kind": "code",
+                "lang": "sh",
+                "code": "echo \"hi\""
+              }
+            ]
+          },
+          {
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "A last bullet."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "list",
+        "ordered": true,
+        "start": 1,
+        "items": [
+          {
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "First"
+                  }
+                ]
+              },
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "A second paragraph in the first item."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "blocks": [
+              {
+                "kind": "para",
+                "spans": [
+                  {
+                    "t": "Second"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "quote",
+        "blocks": [
+          {
+            "kind": "para",
+            "spans": [
+              {
+                "t": "A heading inside a quote",
+                "b": true
+              }
+            ]
+          },
+          {
+            "kind": "list",
+            "ordered": false,
+            "start": 1,
+            "items": [
+              {
+                "blocks": [
+                  {
+                    "kind": "para",
+                    "spans": [
+                      {
+                        "t": "a list in a quote"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "blocks": [
+                  {
+                    "kind": "para",
+                    "spans": [
+                      {
+                        "t": "with two items"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notes": []
+    },
+    {
+      "kind": "heading",
+      "depth": 2,
+      "text": "A second top-level heading"
+    },
+    {
+      "kind": "flow",
+      "flow": {
+        "kind": "para",
+        "spans": [
+          {
+            "t": "Unicode: naïve café — “curly” quotes, ellipsis… and arrows → ← ⇒."
+          }
+        ]
+      },
+      "notes": []
+    }
+  ],
+  "rows": [
+    {
+      "ix": 1,
+      "wide": false
+    },
+    {
+      "ix": 2,
+      "wide": false
+    },
+    {
+      "ix": 3,
+      "wide": false
+    },
+    {
+      "ix": 4,
+      "wide": false
+    },
+    {
+      "ix": 5,
+      "wide": false
+    },
+    {
+      "ix": 6,
+      "wide": false
+    },
+    {
+      "ix": 7,
+      "wide": false
+    },
+    {
+      "ix": 8,
+      "wide": false
+    },
+    {
+      "ix": 9,
+      "wide": false
+    },
+    {
+      "ix": 10,
+      "wide": false
+    },
+    {
+      "ix": 11,
+      "wide": false
+    },
+    {
+      "ix": 12,
+      "wide": false
+    },
+    {
+      "ix": 13,
+      "wide": false
+    },
+    {
+      "ix": 14,
+      "wide": false
+    },
+    {
+      "ix": 15,
+      "wide": false
+    }
+  ],
+  "preamble": "#import \"/stet-style/house.typ\" as house\n#import \"/stet-style/tufte.typ\" as s\n#let ctx = (house.stet-context)(dictionary(s), (page: 800, width: 684, wide: 760, size: 18, dark: false, compact: false, justify: false, embolden: 0.3, scale: 2))\n#show: s.setup.with(ctx, \"/theme.tmTheme\")",
+  "pages": [
+    {
+      "ix": 1,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"title\")), s.title(ctx, \"Edge cases\"))"
+    },
+    {
+      "ix": 2,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"abstract\")), s.abstract(ctx, s.paragraph(ctx, \"A plain paragraph follows the title, so there is no subtitle here.\")))"
+    },
+    {
+      "ix": 3,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"epigraph\")), s.epigraph(ctx, footer: \"Edsger W. Dijkstra\", \"Simplicity is prerequisite for reliability.\"))"
+    },
+    {
+      "ix": 4,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"heading\")), s.heading(ctx, level: 2, number: (1,), todo: none, \"Using foobar and bazqux in a heading\"))"
+    },
+    {
+      "ix": 5,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, { \"See \"; s.link-span(ctx, \"https://example.com/a/very/long/path_with_underscores/and-dashes?query=1&other=two\", \"https://​example.​com/​a/​very/​long/​path_​with_​underscores/​and-​dashes?​query=​1&​other=​two\"); \" for details, or \"; s.link-span(ctx, \"https://example.org\", \"https://​example.​org\"); \".\" }))"
+    },
+    {
+      "ix": 6,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, \"A long identifier, session_​store_​migration_​plan_​final_​v2_​really_​final.​rs, has to break somewhere.\"))"
+    },
+    {
+      "ix": 7,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"rule\")), s.rule(ctx))"
+    },
+    {
+      "ix": 8,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, { \"<div class=\\\"note\\\">\"; linebreak(); \"An HTML block.\"; linebreak(); \"</div>\" }))"
+    },
+    {
+      "ix": 9,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, { \"Text with an inline <kbd>Ctrl</kbd> tag, a hard break\"; linebreak(); \"after it, an escaped *star* and an entity &amp; a \\\"quote\\\".\" }))"
+    },
+    {
+      "ix": 10,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"heading\")), s.heading(ctx, level: 3, number: (1, 1), todo: none, \"Nested things\"))"
+    },
+    {
+      "ix": 11,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"list\")), s.list(ctx, (s.flow(ctx, (s.paragraph(ctx, \"A bullet with a nested list:\"), s.list(ctx, (s.flow(ctx, (s.paragraph(ctx, \"inner one\"),)), s.flow(ctx, (s.paragraph(ctx, \"inner two with [^missing] left alone\"),)))))), s.flow(ctx, (s.paragraph(ctx, \"A bullet holding code:\"), s.code(ctx, lang: \"sh\", \"echo \\\"hi\\\"\"))), s.flow(ctx, (s.paragraph(ctx, \"A last bullet.\"),)))))"
+    },
+    {
+      "ix": 12,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"list\")), s.list(ctx, ordered: true, start: 1, (s.flow(ctx, (s.paragraph(ctx, \"First\"), s.paragraph(ctx, \"A second paragraph in the first item.\"))), s.flow(ctx, (s.paragraph(ctx, \"Second\"),)))))"
+    },
+    {
+      "ix": 13,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"quote\")), s.quote(ctx, s.flow(ctx, (s.paragraph(ctx, strong(\"A heading inside a quote\")), s.list(ctx, (s.flow(ctx, (s.paragraph(ctx, \"a list in a quote\"),)), s.flow(ctx, (s.paragraph(ctx, \"with two items\"),))))))))"
+    },
+    {
+      "ix": 14,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"heading\")), s.heading(ctx, level: 2, number: (2,), todo: none, \"A second top-level heading\"))"
+    },
+    {
+      "ix": 15,
+      "typ": "#page(width: 600pt, height: auto, margin: (left: 43.5pt, right: 43.5pt, top: 0pt, bottom: s.gap(ctx, \"paragraph\")), s.paragraph(ctx, \"Unicode: naïve café — “curly” quotes, ellipsis… and arrows → ← ⇒.\"))"
+    }
+  ]
+}

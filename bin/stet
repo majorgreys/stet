@@ -1,0 +1,24 @@
+#!/bin/sh
+# stet from the repo: the Rust program at the repo's root, built in release when it is missing or
+# older than what it is built from, then run with the arguments given.
+# It needs cargo. bin/build-release makes the binary that is given out, dist/stet.
+set -e
+here=$(dirname "$(realpath "$0")")
+root=$(dirname "$here")
+bin=$root/target/release/stet
+stale() {
+  [ -x "$bin" ] || return 0
+  # the sources, the vendored crate, and the files the binary embeds
+  [ -n "$(find "$root/src" "$root/vendor" "$root/fonts" "$root/Cargo.toml" "$root/Cargo.lock" \
+    "$root/NOTICES.txt" "$root/skills/stet/SKILL.md" "$root/LICENSE" -newer "$bin" -print -quit)" ]
+}
+if stale; then
+  command -v cargo > /dev/null || { echo "stet: no cargo on PATH to build stet with (https://rustup.rs)" >&2; exit 1; }
+  # cargo's own lines go to stderr, so what stet prints stays clean
+  # --target-dir: the binary is looked for here, whatever CARGO_TARGET_DIR or cargo's config say
+  (cd "$root" && cargo build --release --locked --target-dir "$root/target") >&2
+  # cargo leaves the binary as it is when nothing it reads changed (a touched file it does
+  # not compile, say): mark it new, so the next run does not ask cargo again
+  touch "$bin"
+fi
+exec "$bin" "$@"

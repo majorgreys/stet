@@ -1,0 +1,57 @@
+[package]
+name = "stet"
+version = "0.1.0"
+edition = "2024"
+description = "Typeset markdown review in a Rex pane"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "stet"
+path = "src/main.rs"
+
+# The screenshot check of verify/verify.sh: cargo run --release --bin shotcheck
+[[bin]]
+name = "shotcheck"
+path = "verify/shotcheck.rs"
+
+[dependencies]
+# The Typst crates are pinned: block images are cached by content hash, so the
+# typesetting must not shift under a cache.
+typst = "=0.15.1"
+typst-layout = "=0.15.1"
+typst-render = "=0.15.1"
+typst-pdf = "=0.15.1"
+typst-kit = { version = "=0.15.1", default-features = false, features = ["embedded-fonts", "scan-fonts"] }
+tiny-skia = "0.12"
+ratatui = "0.30"
+# Vendored (see [patch.crates-io]): the c=/r= fix, kitty ids, set_font_size, zlib and kitty_encoding.
+ratatui-image = { version = "11.1.0", default-features = false, features = ["crossterm"] }
+crossterm = "0.29"
+# Only PNG of our own: stet reads back the pages it rasterised. A document's
+# pictures are decoded by Typst, which asks for the formats it reads. The
+# default formats bring an AVIF encoder and more that nothing here uses.
+image = { version = "0.25", default-features = false, features = ["png"] }
+pulldown-cmark = "0.13"
+regex = "1"
+notify = "9"
+notify-debouncer-mini = "0.8"
+mermaid-rs-renderer = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.11"
+unicode-width = "0.2"
+
+# The vendored crate is a member so that its own tests run:
+# cargo test -p ratatui-image --no-default-features --features crossterm --lib
+# (its default features need libchafa, so `cargo test --workspace` does not build without it)
+[workspace]
+members = ["vendor/ratatui-image"]
+
+[patch.crates-io]
+ratatui-image = { path = "vendor/ratatui-image" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true

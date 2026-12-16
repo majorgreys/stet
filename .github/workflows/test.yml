@@ -1,0 +1,21 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      # not --workspace: that builds the vendored crate with its default features, which need libchafa
+      - run: cargo test --locked
+      # the vendored crate's own tests, with the one feature stet uses (its doc tests need the rest)
+      - run: cargo test --locked -p ratatui-image --no-default-features --features crossterm --lib

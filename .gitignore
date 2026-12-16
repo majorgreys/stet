@@ -1,0 +1,13 @@
+dist/
+/target/
+verify/out/
+*.review.jsonl
+.superpowers/
+.claude/worktrees/
+.DS_Store
+
+# Left-overs of the TypeScript stet in checkouts that had it: nothing makes them now.
+node_modules/
+render/target/
+native/
+__pycache__/

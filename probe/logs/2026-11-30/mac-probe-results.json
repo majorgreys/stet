@@ -1,0 +1,282 @@
+{
+ "rex": "0.1.0-preview.25",
+ "pane": "block:01a22c73-ac00-723e-a8c3-3d73f6cd208a",
+ "mac_client": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+ "apps": [
+  {
+   "kind": "app",
+   "platform": "macos",
+   "name": "Rex",
+   "version": "0.1.0-preview.37",
+   "label": "night",
+   "client_id": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b"
+  }
+ ],
+ "geometry": {
+  "capture_before": {
+   "columns": 62,
+   "rows": 62,
+   "cell_width_px": 16,
+   "cell_height_px": 35,
+   "owner": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+   "desired": [
+    {
+     "client_id": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+     "columns": 62,
+     "rows": 62,
+     "updated_at": "2026-11-30T07:35:08.458631-05:00"
+    }
+   ]
+  },
+  "capture_after": {
+   "columns": 62,
+   "rows": 62,
+   "cell_width_px": 16,
+   "cell_height_px": 35,
+   "owner": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+   "desired": [
+    {
+     "client_id": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+     "columns": 62,
+     "rows": 62,
+     "updated_at": "2026-11-30T07:35:08.458631-05:00"
+    }
+   ]
+  },
+  "capture_mac_owned_throughout": true,
+  "crop_before": {
+   "columns": 62,
+   "rows": 62,
+   "cell_width_px": 16,
+   "cell_height_px": 35,
+   "owner": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+   "desired": [
+    {
+     "client_id": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+     "columns": 62,
+     "rows": 62,
+     "updated_at": "2026-11-30T07:35:08.458631-05:00"
+    }
+   ]
+  },
+  "crop_after": {
+   "columns": 62,
+   "rows": 62,
+   "cell_width_px": 16,
+   "cell_height_px": 35,
+   "owner": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+   "desired": [
+    {
+     "client_id": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+     "columns": 62,
+     "rows": 62,
+     "updated_at": "2026-11-30T07:35:08.458631-05:00"
+    }
+   ]
+  },
+  "crop_mac_owned_throughout": true,
+  "file_before": {
+   "columns": 62,
+   "rows": 62,
+   "cell_width_px": 16,
+   "cell_height_px": 35,
+   "owner": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+   "desired": [
+    {
+     "client_id": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+     "columns": 62,
+     "rows": 62,
+     "updated_at": "2026-11-30T07:35:08.458631-05:00"
+    }
+   ]
+  },
+  "file_after": {
+   "columns": 62,
+   "rows": 62,
+   "cell_width_px": 16,
+   "cell_height_px": 35,
+   "owner": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+   "desired": [
+    {
+     "client_id": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+     "columns": 62,
+     "rows": 62,
+     "updated_at": "2026-11-30T07:35:08.458631-05:00"
+    }
+   ]
+  },
+  "file_mac_owned_throughout": true,
+  "sync_before": {
+   "columns": 62,
+   "rows": 62,
+   "cell_width_px": 16,
+   "cell_height_px": 35,
+   "owner": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+   "desired": [
+    {
+     "client_id": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+     "columns": 62,
+     "rows": 62,
+     "updated_at": "2026-11-30T07:35:08.458631-05:00"
+    }
+   ]
+  },
+  "sync_after": {
+   "columns": 62,
+   "rows": 62,
+   "cell_width_px": 16,
+   "cell_height_px": 35,
+   "owner": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+   "desired": [
+    {
+     "client_id": "client:01a21f9e-49a0-7294-b153-8cfdfb862c2b",
+     "columns": 62,
+     "rows": 62,
+     "updated_at": "2026-11-30T07:35:08.458631-05:00"
+    }
+   ]
+  },
+  "sync_mac_owned_throughout": true
+ },
+ "capture": {
+  "placeholders": 20,
+  "with_row_diacritic": 20,
+  "all_column_diacritics": true,
+  "id_colour_kept": true,
+  "line": "'\\x1b[0m\\x1b[38;2;0;0;7m\\U0010eeee\u0305\u0305\\U0010eeee\u0305\u030d\\U0010eeee\u0305\u030e\\U0010eeee\u0305\u0310\\U0010eeee\u0305\u0312\\U0010eeee\u0305\u033d\\U0010eeee\u0305\u033e\\U0010eeee\u0305\u033f\\U0010eeee\u0305\u0346\\U0010eeee\u0305\u034a\\U0010eeee\u0305\u034b\\U0010eeee\u0305\u034c\\U0010eeee\u0305\u0350\\U0010eeee\u0305\u0351\\U0010eeee\u0305\u0352\\U0010eeee\u0305\u0357\\U0010eeee\u0305\u035b\\U0010eeee\u0305\u0363\\U0010eeee\u0305\u0364\\U0010eeee\u0305\u0365\\x1b[0m\\r'"
+ },
+ "CAPTURE_KEEPS_PLACEHOLDERS": "yes",
+ "crop": {
+  "virtual": {
+   "send": [
+    [
+     "i=21",
+     "OK"
+    ]
+   ],
+   "place": [
+    [
+     "i=21,p=5",
+     "OK"
+    ]
+   ],
+   "green": {
+    "want": "green",
+    "green": 2733,
+    "magenta": 2837,
+    "ok": false,
+    "png": "/var/folders/rv/ll04d7y930zdbbv176tgnlhm0000gn/T//stet-probe/crop-virtual-green.png"
+   },
+   "move": [
+    [
+     "i=21,p=5",
+     "OK"
+    ]
+   ],
+   "moved": {
+    "want": "magenta",
+    "magenta": 2886,
+    "green": 2733,
+    "ok": false,
+    "png": "/var/folders/rv/ll04d7y930zdbbv176tgnlhm0000gn/T//stet-probe/crop-virtual-moved.png"
+   },
+   "mac_owned": true
+  },
+  "direct": {
+   "send": [
+    [
+     "i=21",
+     "OK"
+    ]
+   ],
+   "place": [
+    [
+     "i=21,p=5",
+     "OK"
+    ]
+   ],
+   "green": {
+    "want": "green",
+    "green": 9858,
+    "magenta": 49,
+    "ok": true,
+    "png": "/var/folders/rv/ll04d7y930zdbbv176tgnlhm0000gn/T//stet-probe/crop-direct-green.png"
+   },
+   "move": [
+    [
+     "i=21,p=5",
+     "OK"
+    ]
+   ],
+   "moved": {
+    "want": "magenta",
+    "magenta": 9998,
+    "green": 0,
+    "ok": true,
+    "png": "/var/folders/rv/ll04d7y930zdbbv176tgnlhm0000gn/T//stet-probe/crop-direct-moved.png"
+   },
+   "mac_owned": true
+  }
+ },
+ "CROP_VIRTUAL": "no: drew green 2733, other 2837",
+ "CROP_DIRECT": "yes",
+ "CROP_MOVE": "no: drew magenta 2886, other 2733",
+ "CROP_MOVE_DIRECT": "yes",
+ "FILE_T_F": "yes",
+ "FILE_T_T": "yes",
+ "file": {
+  "f": {
+   "path": "/var/folders/rv/ll04d7y930zdbbv176tgnlhm0000gn/T//stet-probe/green.png",
+   "replies": [
+    [
+     "i=31",
+     "OK"
+    ]
+   ],
+   "drawn": {
+    "want": "green",
+    "green": 5618,
+    "magenta": 49,
+    "ok": true,
+    "png": "/var/folders/rv/ll04d7y930zdbbv176tgnlhm0000gn/T//stet-probe/file-f.png"
+   },
+   "mac_owned": true
+  },
+  "t": {
+   "path": "/var/folders/rv/ll04d7y930zdbbv176tgnlhm0000gn/T/tty-graphics-protocol-stet-probe.png",
+   "replies": [
+    [
+     "i=31",
+     "OK"
+    ]
+   ],
+   "drawn": {
+    "want": "green",
+    "green": 5618,
+    "magenta": 0,
+    "ok": true,
+    "png": "/var/folders/rv/ll04d7y930zdbbv176tgnlhm0000gn/T//stet-probe/file-t.png"
+   },
+   "mac_owned": true,
+   "deleted_after": true
+  }
+ },
+ "sync_reply": {
+  "raw": "'\\x1b[?2026;2$y'",
+  "Ps": 2
+ },
+ "SYNC_REPLY": "yes",
+ "sync": {
+  "sync-off": {
+   "mid_green": 4346,
+   "end_green": 11236,
+   "mac_owned": true
+  },
+  "sync-on": {
+   "mid_green": 0,
+   "end_green": 11236,
+   "mac_owned": true
+  }
+ },
+ "SYNC_SHOT": "yes"
+}
