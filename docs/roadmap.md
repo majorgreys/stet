@@ -12,6 +12,12 @@ This is the list of what is intended, not a promise of dates. To ask for somethi
 
 stet 0.1.0 (16 December 2026) is the first public version. It reads and reviews a markdown file in a Rex pane, on the Mac and on the phone: the page typeset, folding by its layers, quotes and notes to the agent, changed blocks marked, styles a user or an agent can write, and a PDF to take away. [ADR 0001](adr/0001-a-page-is-rows-of-images.md) says why it is built as it is.
 
+## The aims, in order
+
+1. **Prove the phone away from home Wi-Fi.** Reading and answering an agent from the phone is what nothing else does, and it rests on one Wi-Fi run.
+2. **Review at the level of words.** Which words the agent changed, selecting words, and the mark stet is named for: a key that rejects a change.
+3. **Keep the reader's place** between opens.
+
 ## Under way
 
 - **The phone over a slow link** ([measure-phone-remote](../openspec/changes/measure-phone-remote/proposal.md)). Reading on the phone over Wi-Fi is measured ([verify/phone/RESULTS.md](../verify/phone/RESULTS.md)): most keys show within a quarter of a second, and the two that send several images at once within half a second. Cellular and a throttled link are not measured yet, and the targets come after them.
@@ -26,6 +32,16 @@ stet 0.1.0 (16 December 2026) is the first public version. It reads and reviews 
 - A failed page is tried again. Today its error image is cached under the row's own key, so a one-off failure stays until the block changes.
 - Prune the image cache on disk. Nothing removes the images of old styles, widths and versions.
 - A redraw key (`Ctrl-l`): delete every image and send again those near the screen, for when the terminal has dropped one.
+
+**Proofreaders' marks.** stet's marks (the selection, a changed block, a note, a question, a request to revise) redrawn after the marks a proofreader makes: the place marked in the text, the instruction in the margin.
+
+- Which words the agent changed, not only which block.
+- The stet mark itself, "let it stand": a key that rejects an agent's change and tells the agent to put back what was there.
+- A question marked as a proofreader's query.
+- Colour by who made the mark: the agent's changes in one, the reader's notes in another.
+- On a wide pane, a note's opening words beside its block.
+- Selecting words. The terminal cannot, since to it the page is images; stet can, because it typesets and knows where each word is. This comes first, as the marks need it.
+- Reading notes back: the selected block's notes in an overlay, and a list of every note that jumps to its block.
 
 **The reading place.**
 
@@ -43,16 +59,6 @@ stet 0.1.0 (16 December 2026) is the first public version. It reads and reviews 
 - Code blocks wrap at the body's size; they may want a smaller one.
 
 ## Later
-
-**Proofreaders' marks.** stet's marks (the selection, a changed block, a note, a question, a request to revise) redrawn after the marks a proofreader makes: the place marked in the text, the instruction in the margin.
-
-- Which words the agent changed, not only which block.
-- The stet mark itself, "let it stand": a key that rejects an agent's change and tells the agent to put back what was there.
-- A question marked as a proofreader's query.
-- Colour by who made the mark: the agent's changes in one, the reader's notes in another.
-- On a wide pane, a note's opening words beside its block.
-- Selecting words. The terminal cannot, since to it the page is images; stet can, because it typesets and knows where each word is. This comes first, as the marks need it.
-- Reading notes back: the selected block's notes in an overlay, and a list of every note that jumps to its block.
 
 **Writing with an agent.** The skill tells an agent to write a document from the top down: title, abstract, headings, then bodies. Still to do: the rest of the composition guide, checks of a draft against it, and two faults seen in use (an agent filling every section at once, and writing its guesses about a tool as fact).
 

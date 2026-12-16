@@ -2,17 +2,15 @@
 
 [![test](https://github.com/majorgreys/stet/actions/workflows/test.yml/badge.svg)](https://github.com/majorgreys/stet/actions/workflows/test.yml)
 
-**stet** (the proofreader's mark for "let it stand") reads and reviews what coding agents write: plans,
-reports and notes in markdown. It runs in a Rex terminal pane beside the agent, on a desktop or a phone.
-You read the document typeset like a page, select a block, and send it back to the agent's prompt as a
-quote, a comment, a question or a revision request. The agent edits the file, and stet shows the change
-with the changed blocks marked.
+A coding agent in a pane hands you a 300-line plan as raw markdown on a monospace grid: tables that
+wrap, diagrams as source, the top already scrolled away. To push back on one paragraph you enter copy
+mode, yank, switch panes, paste and retype the context. So you skim and type "ok", and from a phone you
+approve it unread.
 
-```sh
-stet plan.md                          # read it
-stet plan.md --agent "$REX_BLOCK"     # review: quotes and notes go to that agent pane
-stet open plan.md                     # from an agent's pane: show it in a split beside it
-```
+**stet** (the proofreader's mark for "let it stand") puts that plan on a typeset page beside the agent.
+Each remark is one keystroke that quotes the exact block into the agent's prompt, and what the agent
+changes in reply comes back marked. It works the same on the Mac and on the phone, in a
+[Rex](https://www.superlogical.com/rex/docs/what-is-rex) pane.
 
 <p align="center">
   <img src="docs/img/phone-0.1.0.png" width="340" alt="stet on an iPhone in Rex: a plan typeset as a page, its summary selected, with a bar of buttons for moving, quoting, notes, the outline and the PDF">
@@ -22,15 +20,61 @@ stet open plan.md                     # from an agent's pane: show it in a split
   <img src="docs/img/mac-0.1.0.png" alt="stet beside a coding agent in Rex on a Mac: the agent has reordered the rows of a table after a comment sent from stet, and stet marks the table as changed">
 </p>
 
-**stet needs [Rex](https://www.superlogical.com/rex/docs/what-is-rex).** It shows its pages with a kind of terminal
-image that Rex draws on the Mac and on the phone, and it sends your quotes and notes to the agent through
-the `rex` command. It does not run in another terminal. [Installing Rex](https://www.superlogical.com/rex/docs/installation)
-is in Rex's docs. stet 0.1.0 was tested with the Rex Mac app 1.0.0, the Rex server and CLI 1.0.1, and
-Rex for iOS 1.0.2.
+## The review loop
 
-stet is one Rust program, a cargo crate at the root of this repository. It typesets with [Typst](https://typst.app), which is
-compiled in, and draws with [ratatui](https://ratatui.rs) and kitty graphics.
-[ARCHITECTURE.md](ARCHITECTURE.md) says how it works.
+- **One keystroke per remark.** `Enter` puts the selected block's source, word for word, into the
+  agent's prompt under `[review plan.md § Section]`. `a` sends a comment, a question or a request to
+  revise. Each is also written to a plain file beside the document.
+- **The agent's reply is marked.** stet reloads the file when the agent edits it and marks the blocks
+  that changed, so you do not read the whole plan again after each revision.
+- **The agent opens it.** `stet open plan.md`, run by the agent, splits a pane beside its own. There is
+  no window to find and no link to forward.
+- **The keys are the ones you know:** `j`/`k`, `Ctrl-d`, `gg`/`G`, `}`/`{`, `/`, and `zM`/`zR` to fold
+  the page to its outline and back.
+- **The page is worth reading at length:** tables, code, figures, diagrams and footnotes set in
+  proportional type, in a style you or an agent can write, with a PDF to take away.
+
+```sh
+stet plan.md                          # read it
+stet plan.md --agent "$REX_BLOCK"     # review: quotes and notes go to that agent pane
+stet open plan.md                     # from an agent's pane: show it in a split beside it
+```
+
+## Why a Rex pane
+
+**stet needs Rex, and runs in no other terminal.** A browser preview or an editor plugin can typeset
+markdown. The review needs three things they cannot do:
+
+- **Reach the agent's pane.** A quote goes into the agent's prompt with `rex send`, and focus moves
+  there, on whichever device you are holding.
+- **Follow the session to the phone.** The page is in a pane, so it is wherever your session is, with
+  no second app and nothing to sync.
+- **Keep your place.** A block is named by what was written, so the selection, the folds and your
+  notes survive a resize, a change of style and the move from the Mac to the phone.
+
+The pages are a kind of terminal image that Rex draws on both.
+[Installing Rex](https://www.superlogical.com/rex/docs/installation) is in Rex's docs. stet 0.1.0 was
+tested with the Rex Mac app 1.0.0, the Rex server and CLI 1.0.1, and Rex for iOS 1.0.2.
+
+## Where it stands
+
+stet 0.1.0 is the first public version. The review loop above is built, and each part of it has a
+spec in [openspec/specs](openspec/specs/).
+
+- **Measured:** a key reaches the Mac's screen in a median of 17 ms. On an iPhone over Wi-Fi, 98 of 99
+  steps were whole within half a second ([verify/RESULTS.md](verify/RESULTS.md),
+  [verify/phone/RESULTS.md](verify/phone/RESULTS.md)).
+- **Not measured yet:** the phone on cellular or a slow link, where a new screen is about 1 MB to
+  send. That is the next piece of work.
+- **Next after it:** review at the level of words (which words the agent changed, and a key to reject
+  a change), and keeping your place between opens. [docs/roadmap.md](docs/roadmap.md) has the rest.
+- **What it is not:** a general markdown reader. It is for people who run agents in Rex, on a Mac
+  with Apple Silicon, and it is one person's tool.
+
+stet is one Rust program, a cargo crate at the root of this repository. It typesets with
+[Typst](https://typst.app), which is compiled in, and draws with [ratatui](https://ratatui.rs) and
+kitty graphics. [How it works](#how-it-works) is below, and [ARCHITECTURE.md](ARCHITECTURE.md) has
+each part.
 
 ## Install
 
@@ -462,6 +506,11 @@ each once, and placed from then on with ordinary text, so scrolling sends no ima
 its place, its marks and your notes through an edit, a resize and a move to the phone, because it is
 named by what was written and not by how it looks. What you select is a block, and a quote or a note
 about it goes to the agent's pane and to a review file beside the document.
+
+Other terminal document viewers show a page as one picture. Rows of blocks are what let an edit set
+only the blocks that changed, and a scroll send text and no pixels: the same scroll wrote 2.99 MB
+where a viewer that sent its images again wrote 7.09 MB
+([the evidence](docs/adr/0001-evidence.md)).
 
 [ADR 0001](docs/adr/0001-a-page-is-rows-of-images.md) says why it is built this way and what each choice
 was weighed against; [ARCHITECTURE.md](ARCHITECTURE.md) how each part works.
