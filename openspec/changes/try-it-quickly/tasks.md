@@ -16,4 +16,4 @@ Commits are titled `try-it-quickly X.Y: …` and end with the Co-Authored-By lin
 
 ## 4. The release
 
-- [ ] 4.1 Tahir approves; `bin/build-release`, and the tag `v0.1.0` and its release are made again from this commit, since the repository is not yet public. Test: the binary downloaded from the release runs `stet --version`, and its usage has `stet demo`. After the repository is public: the one line, run from a shell with no GitHub credentials and `STET_BIN` a fresh folder, installs it.
+- [x] 4.1 (16 Dec: the tag and release were made again with `stet demo` in the binary; with the repository public, the one line run with an empty environment and a fresh `STET_BIN` installed the release's binary, byte for byte, and `stet demo` from it showed the tour in a Rex pane.) Tahir approves; `bin/build-release`, and the tag `v0.1.0` and its release are made again from this commit, since the repository is not yet public. Test: the binary downloaded from the release runs `stet --version`, and its usage has `stet demo`. After the repository is public: the one line, run from a shell with no GitHub credentials and `STET_BIN` a fresh folder, installs it.

@@ -25,7 +25,7 @@ if ! curl -fL --progress-bar -o "$tmp" "$url"; then
   say "could not download $url"
   exit 1
 fi
-chmod +x "$tmp"
+chmod 755 "$tmp"
 if ! version=$("$tmp" --version 2>/dev/null); then
   say "the file from $url does not run"
   exit 1
