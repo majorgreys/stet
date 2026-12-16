@@ -1,5 +1,7 @@
 # stet
 
+[![test](https://github.com/majorgreys/stet/actions/workflows/test.yml/badge.svg)](https://github.com/majorgreys/stet/actions/workflows/test.yml)
+
 **stet** (the proofreader's mark for "let it stand") reads and reviews what coding agents write: plans,
 reports and notes in markdown. It runs in a Rex terminal pane beside the agent, on a desktop or a phone.
 You read the document typeset like a page, select a block, and send it back to the agent's prompt as a
