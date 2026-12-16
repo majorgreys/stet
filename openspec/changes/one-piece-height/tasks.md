@@ -55,10 +55,9 @@ Commits are titled `one-piece-height X.Y: …` and end with the Co-Authored-By l
 ## 5. Docs and the roadmap
 
 - [ ] 5.1 README.md's budget notes, verify/README.md and ARCHITECTURE.md give the new defaults, the piece height's rule and the 297-row cap. Verify by reading them against `src/page.rs`. Commit.
-- [ ] 5.2 The roadmap's Performance item:
-  - "One piece height on every device" is marked done;
-  - the "bigger pieces" step is marked done, with the 4.1 table's numbers beside the 29 Nov ones;
-  - the backlog's DEC 2026 item is marked done.
+- [ ] 5.2 The roadmap and the results:
+  - the roadmap's "One piece height on every device" leaves "Under way", and "Where stet is" says what changed;
+  - `verify/RESULTS.md` gets the 4.1 table's numbers beside the 29 Nov ones.
 
   `verify/measure.sh` is named as the way to measure again. Verify by reading it against 4.1. Commit.
 

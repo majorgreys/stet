@@ -330,4 +330,4 @@ stet does not detect a phone. A pane sized for a phone reports its own columns a
 
 ## Not built
 
-The spike that became this stet cut these from the TypeScript stet, and they are still out: the terminal (text) view, org files, the `:` command line, the `e` key, `:reload` and web images. The Modus themes came back as the colours of the house style. [docs/roadmap.md](docs/roadmap.md) lists them in its backlog; the text view is dropped. The spike's own design is not in this repository.
+The spike that became this stet cut these from the TypeScript stet, and they are still out: the terminal (text) view, org files, the `:` command line, the `e` key, `:reload` and web images. The Modus themes came back as the colours of the house style. [docs/roadmap.md](docs/roadmap.md) lists them under "Maybe"; the text view is dropped. The spike's own design is not in this repository.

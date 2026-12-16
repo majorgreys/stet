@@ -8,7 +8,7 @@
 
 stet shows a markdown file an agent wrote, typeset, in a Rex pane on the Mac or the phone, and sends what the reader says about it back to the agent. The page is made in an unusual way: a list of blocks, each typeset on its own and shown as images the terminal places. That shape was set before this stet was built and has held since. [ARCHITECTURE.md](../../ARCHITECTURE.md) says how it works today; this says why, and what each choice was weighed against.
 
-Other terminal readers take the other road. `tdf` and `bookokrat` show a PDF's pages, each page one picture scaled to the pane ([the roadmap](../roadmap.md) compares them with stet under "Performance" and in its backlog).
+Other terminal readers take the other road. `tdf` and `bookokrat` show a PDF's pages, each page one picture scaled to the pane.
 
 ## Decision
 

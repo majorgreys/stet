@@ -401,7 +401,7 @@ and the review, and left these out:
 - the `:` command line, `:reload` and the `e` key (edit in your editor);
 - web images.
 
-[docs/roadmap.md](docs/roadmap.md) lists them in its backlog. Each comes back only if it is still
+[docs/roadmap.md](docs/roadmap.md) lists them under "Maybe". Each comes back only if it is still
 wanted; the text view will not, as the typeset view is made to work on the phone instead. The `TBV_*` variables of the old name are no longer read.
 
 ## Building
@@ -479,7 +479,7 @@ was weighed against; [ARCHITECTURE.md](ARCHITECTURE.md) how each part works.
 
 - [openspec/specs/](openspec/specs/): what stet does, one spec per capability.
 - [openspec/changes/](openspec/changes/): the proposed and active changes, each with its design and tasks.
-- [docs/roadmap.md](docs/roadmap.md): what is done and what is next.
+- [docs/roadmap.md](docs/roadmap.md): where stet is going, and the backlog.
 - [ARCHITECTURE.md](ARCHITECTURE.md): how stet works now.
 - [docs/adr/](docs/adr/): why a page is rows of images, with the measurements behind it.
 

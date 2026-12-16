@@ -3,7 +3,7 @@ schema: spec-driven
 context: |
   stet typesets markdown in a terminal pane (Rex only) and sends review quotes and notes back to the agent beside it.
   Write specs about what the user sees and does, in plain short sentences; name keys, commands and files exactly.
-  docs/roadmap.md holds the why and the milestones; a milestone's work is one or more changes here.
+  docs/roadmap.md holds the direction and the backlog; an item there becomes a change here when it is picked up, and its line becomes a link.
   The built-in style tufte must stay pixel-identical (tests/pixels.rs); raise VERSION in src/typeset.rs whenever the typesetting changes.
   stet is written with coding agents and says so: a commit an agent wrote or helped write ends with its Co-Authored-By line.
 

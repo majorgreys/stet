@@ -18,7 +18,7 @@ Bigger pieces are limited by the store, not by the 128 MiB cap on one image. ste
 
   The planned value is 16,000,000. If the measurement picks another, the specs and this proposal are changed to match before the code is.
 - **Each frame is one synchronized update.** stet writes `CSI ? 2026 h` before a frame's image deletes and uploads, and `CSI ? 2026 l` after the frame is written, so Rex shows the frame whole. Both devices honour it (`SYNC_SHOT=yes`). Nothing was seen tearing on 29 Nov, so this is a guard, not a fix.
-- The `measure-image-pipeline` numbers are measured again under the new defaults and recorded in the roadmap beside the 29 Nov ones.
+- The `measure-image-pipeline` numbers are measured again under the new defaults and recorded in `verify/RESULTS.md` beside the 29 Nov ones.
 
 Out of scope:
 - holding the images near the screen up to a byte budget instead of one screen each way (pieces of up to 297 rows where the store has room, and very large Mac panes that overflow the store today);
