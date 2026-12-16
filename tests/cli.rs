@@ -28,3 +28,17 @@ fn an_org_file_is_refused() {
     }
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// `stet demo` takes no argument: anything after it is a wrong command line.
+#[test]
+fn demo_with_an_argument_prints_the_usage() {
+    let out = Command::new(env!("CARGO_BIN_EXE_stet"))
+        .args(["demo", "plan.md"])
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(2));
+    let err = String::from_utf8_lossy(&out.stderr);
+    assert!(err.starts_with("usage: stet FILE"), "{err}");
+    assert!(err.contains("\n       stet demo\n"), "{err}");
+    assert_eq!(err.lines().count(), 6, "{err}");
+}

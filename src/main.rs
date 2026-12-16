@@ -2,7 +2,7 @@ use std::io::Write;
 use std::process::ExitCode;
 
 /// `stet FILE [--agent BLOCK] [--style NAME]`, `stet open FILE [--focus] [--style NAME]`,
-/// `stet skill [setup [--force]|status|remove|show]`,
+/// `stet demo`, `stet skill [setup [--force]|status|remove|show]`,
 /// `stet style [list|show NAME|path]`, `stet --version`, `stet --licenses`
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -19,6 +19,9 @@ fn main() -> ExitCode {
     }
     if args.first().is_some_and(|a| a == "open") {
         return open(&args[1..]);
+    }
+    if args.first().is_some_and(|a| a == "demo") {
+        return demo(&args[1..]);
     }
     if args.first().is_some_and(|a| a == "skill") {
         return skill(&args[1..]);
@@ -71,6 +74,33 @@ fn open(args: &[String]) -> ExitCode {
         Err(failure) => {
             eprintln!("{}", failure.message);
             ExitCode::from(failure.code)
+        }
+    }
+}
+
+/// `stet demo`: the tour that comes with stet, in this pane.
+fn demo(args: &[String]) -> ExitCode {
+    if !args.is_empty() {
+        eprintln!("{}", stet::cli::USAGE);
+        return ExitCode::from(2);
+    }
+    let file = match stet::demo::write(&stet::cache::cache_root()) {
+        Ok(file) => file,
+        Err(e) => {
+            eprintln!("stet demo: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let agent = std::env::var("STET_AGENT").ok().filter(|a| !a.is_empty());
+    match stet::app::run(stet::cli::Args {
+        file,
+        agent,
+        style: None,
+    }) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("stet: {e}");
+            ExitCode::FAILURE
         }
     }
 }

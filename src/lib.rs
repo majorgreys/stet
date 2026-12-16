@@ -3,6 +3,7 @@ pub mod app;
 pub mod backend;
 pub mod cache;
 pub mod cli;
+pub mod demo;
 pub mod diagram;
 pub mod doc;
 pub mod draw;

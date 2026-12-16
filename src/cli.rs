@@ -13,6 +13,7 @@ pub struct Args {
 
 pub const USAGE: &str = "usage: stet FILE [--agent BLOCK] [--style NAME]
        stet open FILE [--focus] [--style NAME]
+       stet demo
        stet skill [setup [--force]|status|remove|show]
        stet style [list|show NAME|path]
        stet --version | --licenses";
