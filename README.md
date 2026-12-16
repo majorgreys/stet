@@ -78,7 +78,18 @@ each part.
 
 ## Install
 
-**The single binary** (macOS on Apple Silicon), from GitHub Releases:
+**To try it,** in a Rex pane on a Mac with Apple Silicon:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/majorgreys/stet/main/install.sh | sh
+stet demo
+```
+
+The first line puts the latest release in `~/.local/bin` (`STET_BIN` names another folder) and says
+so if that folder is not on your `PATH` or `rex` is missing. The second shows a tour that comes with
+stet, so you need no document of your own. [install.sh](install.sh) is short enough to read first.
+
+**By hand,** the same single binary from GitHub Releases:
 
 ```sh
 mkdir -p ~/.local/bin
@@ -112,6 +123,7 @@ stet --version      # the first run builds stet in release, which takes a few mi
 ## Quick start
 
 ```sh
+stet demo             # a tour that comes with stet
 stet FILE.md          # read it in this pane. q quits
 stet open FILE.md     # in an agent's Rex pane: a stet pane to its right, reviewing with that agent
 stet skill setup      # teach your agents to call stet open, and to read what comes back
@@ -127,6 +139,7 @@ prompt, `a` writes a comment on it, `zM` folds the page to its outline (`zR` ope
 |---|---|
 | `stet FILE [--agent BLOCK] [--style NAME]` | Show `FILE` in this pane. With `--agent` (or `STET_AGENT`), quotes and notes go to that Rex pane. `--style` chooses the look of the pages for this pane. See [Styles](#styles). |
 | `stet open FILE [--focus] [--style NAME]` | Show `FILE` in a new pane to the right of this one, reviewing with this one, in that style if one is named. See [From an agent](#from-an-agent). |
+| `stet demo` | Show the tour that comes with stet in this pane. It is written to `demo/stet-tour.md` in the cache folder each time, so notes on it have a file to go beside. |
 | `stet style [list\|show NAME\|path]` | `list` prints the styles, the built-in ones and yours, with `*` before the one a plain `stet FILE` would use. `show NAME` prints a style's source. `path` prints the folder for styles of your own. `stet style` alone is `list`. |
 | `stet skill [setup [--force]\|status\|remove\|show]` | Install, check, remove or print the agent skill. `stet skill` alone is `status`. |
 | `stet --version` | Print `stet 0.1.0`. `-V` does the same. |

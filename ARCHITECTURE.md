@@ -49,6 +49,7 @@ All paths are under `src/`.
 |---|---|
 | `main.rs` | Picks the command: `--version`, `--licenses`, `open`, `skill`, `style`, or the viewer. Maps failures to exit codes: 2 for a usage error, 1 for anything else. |
 | `cli.rs` | Parses `stet FILE [--agent BLOCK] [--style NAME]`. Holds the usage text. `STET_AGENT` stands in for `--agent`. A `.org` file is refused by name, here and in `stet open`: The TypeScript stet read org and this one does not. |
+| `demo.rs` | `stet demo`: the tour (`sample/demo.md`, compiled in) written to `demo/stet-tour.md` in the cache folder, then shown as `stet FILE` shows a file. |
 | `open.rs` | `stet open FILE [--focus] [--style NAME]`. Splits a pane to the right of the agent's (`rex run … --split right --ratio 45`), running this same binary with `--agent`, and with `--style` when one was given. It records the new pane in `$STET_CACHE/panes/<agent>` and closes the pane it recorded before, so there is one stet pane per agent pane. |
 | `skill.rs` | `stet skill setup\|status\|remove\|show`. The skill text is `skills/stet/SKILL.md`, compiled in. It installs to `~/.claude/skills/stet` and `~/.agents/skills/stet`, marks what it installed, and never overwrites a skill it did not install unless `--force`. |
 | `licenses.rs` | `stet --licenses`: prints `NOTICES.txt`, compiled in. `tests/notices.rs` generates that file and checks it against `Cargo.lock`. |

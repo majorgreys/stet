@@ -12,7 +12,7 @@ Commits are titled `try-it-quickly X.Y: …` and end with the Co-Authored-By lin
 
 ## 3. The words
 
-- [ ] 3.1 The README's "Install" leads with the one line and `stet demo`; "Quick start" names `stet demo`; the command-line table has it. `ARCHITECTURE.md`'s module table has `demo.rs`. Test: every relative link in the README resolves. Commit.
+- [x] 3.1 The README's "Install" leads with the one line and `stet demo`; "Quick start" names `stet demo`; the command-line table has it. `ARCHITECTURE.md`'s module table has `demo.rs`. Test: every relative link in the README resolves. Commit.
 
 ## 4. The release
 
