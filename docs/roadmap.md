@@ -14,7 +14,7 @@ stet 0.1.0 (16 December 2026) is the first public version. It reads and reviews 
 
 ## Under way
 
-- **The phone over a slow link** ([measure-phone-remote](../openspec/changes/measure-phone-remote/proposal.md)). Reading on the phone over Wi-Fi is measured ([verify/phone/RESULTS.md](../verify/phone/RESULTS.md)): a key shows within a quarter of a second. Cellular and a throttled link are not measured yet, and the targets come after them.
+- **The phone over a slow link** ([measure-phone-remote](../openspec/changes/measure-phone-remote/proposal.md)). Reading on the phone over Wi-Fi is measured ([verify/phone/RESULTS.md](../verify/phone/RESULTS.md)): most keys show within a quarter of a second, and the two that send several images at once within half a second. Cellular and a throttled link are not measured yet, and the targets come after them.
 - **One piece height on every device** ([one-piece-height](../openspec/changes/one-piece-height/proposal.md)). Today a change of the pane's height on the Mac can typeset the whole document again. Pieces get one height, taken from the image budget alone, and each frame is drawn as one synchronized update.
 
 ## Next
