@@ -8,7 +8,7 @@ Commits are titled `try-it-quickly X.Y: …` and end with the Co-Authored-By lin
 
 ## 2. The installer
 
-- [ ] 2.1 `install.sh` as the spec says, in POSIX `sh`. Test in `tests/cli.rs`, on macOS with Apple Silicon: with `STET_URL` a `file://` address of the built binary and `STET_BIN` a fresh folder, the script installs a file that prints the version and says where it is; with `STET_URL` an address that is not there, it exits 1 and leaves no file. Commit.
+- [x] 2.1 `install.sh` as the spec says, in POSIX `sh`. Test in `tests/cli.rs`, on macOS with Apple Silicon: with `STET_URL` a `file://` address of the built binary and `STET_BIN` a fresh folder, the script installs a file that prints the version and says where it is; with `STET_URL` an address that is not there, it exits 1 and leaves no file. Commit.
 
 ## 3. The words
 
